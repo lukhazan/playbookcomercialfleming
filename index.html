@@ -1,0 +1,2334 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Playbook Comercial • Colégio Fleming Florianópolis</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800;900&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #F8FAFC;
+      color: #0F172A;
+    }
+    .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .script-box {
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .tab-btn.active {
+      background-color: #1F5E33;
+      color: #FFFFFF;
+      border-color: #1F5E33;
+      box-shadow: 0 4px 12px rgba(31, 94, 51, 0.22);
+    }
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.96) translateY(6px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-pop {
+      animation: popIn 0.18s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- CABEÇALHO LIMPO E RESPONSIVO -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 space-y-2.5">
+      
+      <!-- Linha 1: Marca + Busca + Personalização + Ações -->
+      <div class="flex flex-wrap items-center justify-between gap-2.5">
+        
+        <!-- Logo Oficial Fleming -->
+        <div class="flex items-center gap-2.5 shrink-0">
+          <div>
+            <div class="flex items-center gap-1 leading-none">
+              <span class="font-display font-black text-2xl tracking-tight text-[#1F5E33]">fleming</span>
+              <span class="text-emerald-500 font-black text-2xl leading-none">*</span>
+            </div>
+            <p class="text-[9px] font-extrabold tracking-wider text-[#1F5E33] uppercase mt-0.5">
+              ENSINO MÉDIO | PRÉ-VESTIBULAR • FLORIANÓPOLIS
+            </p>
+          </div>
+        </div>
+
+        <!-- Barra de Busca Global -->
+        <div class="relative flex-1 min-w-[200px] max-w-md">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          <input
+            id="global-search-input"
+            type="text"
+            oninput="handleGlobalSearch(this.value)"
+            placeholder="Buscar script, valor, horário, AABB, eletiva... (Ctrl+K)"
+            class="w-full pl-9 pr-8 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1F5E33]/25 focus:border-[#1F5E33] transition"
+          />
+          <button
+            id="clear-search-btn"
+            onclick="clearGlobalSearch()"
+            class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700"
+            title="Limpar busca"
+          >
+            <i data-lucide="x" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+
+        <!-- Campos de Personalização + Botões Discretos -->
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="flex items-center bg-slate-50 border border-slate-200 rounded-xl px-2 py-1 gap-1.5">
+            <div class="flex items-center gap-1">
+              <i data-lucide="user-check" class="w-3.5 h-3.5 text-[#1F5E33]"></i>
+              <input
+                id="consultant-name"
+                type="text"
+                oninput="updateDynamicFields()"
+                placeholder="Seu nome"
+                class="w-20 sm:w-24 text-xs font-medium bg-transparent focus:outline-none text-slate-800"
+              />
+            </div>
+            <span class="text-slate-300">|</span>
+            <div class="flex items-center gap-1">
+              <i data-lucide="user" class="w-3.5 h-3.5 text-[#2563EB]"></i>
+              <input
+                id="lead-name"
+                type="text"
+                oninput="updateDynamicFields()"
+                placeholder="Nome aluno"
+                class="w-20 sm:w-24 text-xs font-medium bg-transparent focus:outline-none text-slate-800"
+              />
+            </div>
+          </div>
+
+          <button
+            onclick="toggleAiAssistant()"
+            class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-extrabold bg-[#1F5E33] hover:bg-[#164525] text-white shadow-sm transition"
+            title="Fazer uma pergunta rápida à IA sobre regras, valores e scripts"
+          >
+            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-300"></i>
+            <span>Perguntar à IA</span>
+          </button>
+
+          <a
+            id="btn-copilot-header"
+            href="https://n8n.flemingfloripa.com.br/webhook/copiloto"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-extrabold bg-[#7C3AED] hover:bg-purple-700 text-white shadow-sm transition"
+            title="Abrir Copiloto Comercial (Uso diário obrigatório)"
+          >
+            <i data-lucide="bot" class="w-3.5 h-3.5"></i>
+            <span>Copiloto CRM</span>
+          </a>
+
+          <button
+            onclick="openConfigModal()"
+            class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-bold bg-emerald-50 hover:bg-emerald-100 text-[#1F5E33] border border-emerald-200 transition"
+            title="Atualizar ano letivo, valores e links"
+          >
+            <i data-lucide="settings" class="w-3.5 h-3.5"></i>
+            <span class="hidden sm:inline">Editar</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Gaveta Recolhível de Atalhos Rápidos -->
+      <div id="quick-drawer" class="hidden pt-2 border-t border-slate-100 space-y-2 animate-pop">
+        <div class="flex flex-wrap items-center gap-1.5 text-xs">
+          <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mr-1">Copiar Rápido:</span>
+          <button onclick="copyQuickLink('copilot', this)" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-purple-50 hover:bg-purple-100 text-[#7C3AED] border border-purple-200 font-semibold transition">
+            <i data-lucide="bot" class="w-3.5 h-3.5"></i>
+            <span>Link Copiloto CRM</span>
+          </button>
+          <button onclick="copyQuickLink('flipbook', this)" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-[#1F5E33] border border-emerald-200 font-semibold transition">
+            <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
+            <span>Link Flip-Book</span>
+          </button>
+          <a id="link-flipbook-open" href="https://heyzine.com/flip-book/fleming#page/1" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 font-semibold transition">
+            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+            <span>Abrir Flip-Book</span>
+          </a>
+          <button onclick="copyQuickLink('address', this)" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 font-semibold transition">
+            <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+            <span>Endereço (Jerônimo Coelho, 364)</span>
+          </button>
+          <button onclick="copyQuickLink('secretary', this)" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-purple-50 hover:bg-purple-100 text-purple-800 border border-purple-200 font-semibold transition">
+            <i data-lucide="phone" class="w-3.5 h-3.5"></i>
+            <span id="btn-secretary-label">Secretaria: (48) 3224-1380</span>
+          </button>
+          <button onclick="copyQuickLink('docs', this)" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 font-semibold transition">
+            <i data-lucide="file-check" class="w-3.5 h-3.5"></i>
+            <span>Lista de Documentos</span>
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mr-1">Consultas:</span>
+          <button onclick="triggerQuickSearch('valores')" class="px-2 py-0.5 rounded-full bg-slate-100 hover:bg-slate-200 text-[11px] font-semibold text-slate-700">💰 Valores</button>
+          <button onclick="triggerQuickSearch('aabb')" class="px-2 py-0.5 rounded-full bg-slate-100 hover:bg-slate-200 text-[11px] font-semibold text-slate-700">⏰ Horários & AABB</button>
+          <button onclick="triggerQuickSearch('eletiva')" class="px-2 py-0.5 rounded-full bg-slate-100 hover:bg-slate-200 text-[11px] font-semibold text-slate-700">🧭 Eletivas EM</button>
+          <button onclick="triggerQuickSearch('documentos')" class="px-2 py-0.5 rounded-full bg-slate-100 hover:bg-slate-200 text-[11px] font-semibold text-slate-700">📄 Documentos</button>
+          <button onclick="triggerQuickSearch('dezembro')" class="px-2 py-0.5 rounded-full bg-slate-100 hover:bg-slate-200 text-[11px] font-semibold text-slate-700">📅 Regra Dezembro (30%)</button>
+          <button onclick="triggerQuickSearch('emap')" class="px-2 py-0.5 rounded-full bg-slate-100 hover:bg-slate-200 text-[11px] font-semibold text-slate-700">📊 EMAP / TRI+ / Sábado Smart</button>
+        </div>
+      </div>
+
+      <!-- Linha 2: Navegação Principal por Abas -->
+      <nav class="flex flex-wrap items-center gap-1.5 pt-0.5" aria-label="Navegação do Playbook">
+        <button onclick="switchTab('visao-geral')" id="tab-visao-geral" class="tab-btn active inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 transition">
+          <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i>
+          <span>Visão Geral & Horários</span>
+        </button>
+        <button onclick="switchTab('pre-vestibular')" id="tab-pre-vestibular" class="tab-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 transition">
+          <i data-lucide="stethoscope" class="w-3.5 h-3.5"></i>
+          <span>Pré-Vestibular (Medicina)</span>
+          <span class="px-1.5 py-0.2 rounded bg-black/10 text-[10px]">8 etapas</span>
+        </button>
+        <button onclick="switchTab('ensino-medio')" id="tab-ensino-medio" class="tab-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 transition">
+          <i data-lucide="graduation-cap" class="w-3.5 h-3.5"></i>
+          <span>Ensino Médio & Terceirão</span>
+        </button>
+        <button onclick="switchTab('concurso')" id="tab-concurso" class="tab-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 transition">
+          <i data-lucide="award" class="w-3.5 h-3.5"></i>
+          <span>Concurso de Bolsas</span>
+        </button>
+        <button onclick="switchTab('mapa-unidade')" id="tab-mapa-unidade" class="tab-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 transition">
+          <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+          <span>Mapa da Unidade (Tour)</span>
+        </button>
+        <button onclick="switchTab('ferramentas')" id="tab-ferramentas" class="tab-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 transition">
+          <i data-lucide="calculator" class="w-3.5 h-3.5"></i>
+          <span>Simulador, Objeções & Docs</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- CONTEÚDO PRINCIPAL -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-4 space-y-4">
+
+    <!-- RESULTADOS DA BUSCA GLOBAL -->
+    <section id="search-results-section" class="hidden space-y-3 animate-pop">
+      <div class="flex items-center justify-between bg-white px-4 py-2.5 rounded-xl border border-emerald-200 shadow-sm">
+        <div class="flex items-center gap-2">
+          <i data-lucide="search-check" class="w-4 h-4 text-[#1F5E33]"></i>
+          <span class="text-xs font-bold text-slate-800">Resultados para "<span id="search-query-label" class="text-[#1F5E33]"></span>"</span>
+          <span id="search-count-badge" class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-50 text-[#1F5E33]">0</span>
+        </div>
+        <button onclick="clearGlobalSearch()" class="text-xs font-bold text-slate-500 hover:text-slate-800">Fechar busca</button>
+      </div>
+      <div id="search-instant-answers" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      <div id="search-results-container" class="grid grid-cols-1 lg:grid-cols-2 gap-3.5"></div>
+    </section>
+
+    <!-- ABA 1: VISÃO GERAL & COMPARATIVO -->
+    <section id="view-visao-geral" class="tab-view space-y-4 animate-pop">
+      
+      <!-- Regra de Ouro + Rotina Copiloto + Alerta Financeiro -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-3">
+        <div class="bg-[#1F5E33] text-white rounded-xl p-4 shadow-sm flex items-start gap-3">
+          <div class="p-2 rounded-lg bg-white/15 shrink-0">
+            <i data-lucide="compass" class="w-5 h-5 text-emerald-200"></i>
+          </div>
+          <div class="space-y-1">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-200">Regra Principal do Atendimento</span>
+            <h2 class="font-display font-bold text-sm">Nenhum lead sem próximo passo!</h2>
+            <p class="text-xs text-emerald-50/90 leading-relaxed">
+              Ao encerrar qualquer conversa, deixe registrado: aguardar retorno, agendar visita na <strong>Rua Jerônimo Coelho, 364</strong>, enviar valores ou link de matrícula.
+            </p>
+          </div>
+        </div>
+
+        <div class="bg-purple-50 border border-purple-200 rounded-xl p-4 shadow-sm flex items-start gap-3">
+          <div class="p-2 rounded-lg bg-[#7C3AED] text-white shrink-0">
+            <i data-lucide="bot" class="w-5 h-5"></i>
+          </div>
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between gap-1">
+              <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#7C3AED]">Rotina Diária Obrigatória</span>
+              <a id="link-copilot-card" href="https://n8n.flemingfloripa.com.br/webhook/copiloto" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#7C3AED] hover:bg-purple-700 text-white text-[10px] font-bold transition">
+                <span>Abrir Agora</span>
+                <i data-lucide="external-link" class="w-2.5 h-2.5"></i>
+              </a>
+            </div>
+            <h2 class="font-display font-bold text-sm text-slate-900">Use o Copiloto CRM todos os dias!</h2>
+            <p class="text-xs text-slate-700 leading-relaxed">
+              Abra o <strong>Copiloto</strong> diariamente no início e ao longo do turno: ele analisa todas as conversas do CRM e indica as melhores abordagens e mensagens para destravar cada lead.
+            </p>
+          </div>
+        </div>
+
+        <div class="bg-amber-50 border border-amber-200 rounded-xl p-4 shadow-sm flex items-start gap-3">
+          <div class="p-2 rounded-lg bg-amber-100 text-amber-800 shrink-0">
+            <i data-lucide="calendar-clock" class="w-5 h-5"></i>
+          </div>
+          <div class="space-y-1">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-800">Regra Financeira • Ciclo <span class="dynamic-year-text">2027</span></span>
+            <h2 class="font-display font-bold text-sm text-slate-900">Pagamento (Antes vs. A partir de Dez)</h2>
+            <ul class="text-xs text-slate-700 space-y-0.5 leading-relaxed">
+              <li>• <strong>A partir de Dezembro:</strong> 1º pagamento direto em <strong>Janeiro</strong> (12x).</li>
+              <li>• <strong>Antes de Dezembro:</strong> Antecipação de <strong>30% da mensalidade integral</strong>, descontada em Janeiro (mesmo com desconto).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quadro Comparativo Rápido dos Segmentos -->
+      <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="px-4 py-3 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="font-display font-bold text-sm sm:text-base text-slate-900">Quadro Comparativo Rápido • Segmentos Fleming Florianópolis</h2>
+            <p class="text-[11px] text-slate-500">Consulta rápida de horários, estrutura e tabela de investimento <span class="dynamic-year-text">2027</span>.</p>
+          </div>
+          <button onclick="switchTab('ferramentas')" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-bold bg-[#1F5E33] text-white hover:bg-[#164525] transition">
+            <i data-lucide="calculator" class="w-3.5 h-3.5"></i>
+            <span>Simular Proposta</span>
+          </button>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-[11px] uppercase tracking-wider text-slate-600">
+                <th class="py-2.5 px-4 font-extrabold">Critério</th>
+                <th class="py-2.5 px-4 font-extrabold text-sky-800">1ª e 2ª Série (EM)</th>
+                <th class="py-2.5 px-4 font-extrabold text-indigo-800">3ª Série (Terceirão)</th>
+                <th class="py-2.5 px-4 font-extrabold text-[#1F5E33]">Pré-Vestibular (Medicina)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              <tr>
+                <td class="py-2.5 px-4 font-bold text-slate-700">Horário Manhã</td>
+                <td class="py-2.5 px-4"><strong>7h30 às 12h20</strong> (Seg a Sex)</td>
+                <td class="py-2.5 px-4"><strong>7h30 às 13h05</strong> (Seg a Sex)</td>
+                <td class="py-2.5 px-4"><strong>7h30 às 12h20</strong> (Seg a Sex • 6 turnos)</td>
+              </tr>
+              <tr class="bg-slate-50/50">
+                <td class="py-2.5 px-4 font-bold text-slate-700">Contraturno / Tarde</td>
+                <td class="py-2.5 px-4">
+                  • <strong>Ed. Física:</strong> 2 aulas à tarde a cada 15 dias na <strong>AABB Coqueiros</strong> (dispensa p/ atleta federado ou acompanhado)<br/>
+                  • <strong>Eletiva:</strong> 1 por semestre (Itinerário Formativo)<br/>
+                  • <strong>Monitorias:</strong> Mat, Quím, Fís e Redação
+                </td>
+                <td class="py-2.5 px-4">
+                  • <strong>Sem aulas obrigatórias</strong> à tarde<br/>
+                  • <strong>Monitorias / Reforços:</strong> dias e horários definidos (Mat, Quím, Fís e Redação)
+                </td>
+                <td class="py-2.5 px-4">
+                  • <strong>Ter, Qua e Qui à tarde:</strong> 2 turnos de reforço (Redação, Mat, Fís, Quím e Bio) — Total <strong>36 turnos</strong>
+                </td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-4 font-bold text-slate-700">Simulados & Diferenciais</td>
+                <td class="py-2.5 px-4">Material próprio pelos autores Fleming, simulados desde o 1º ano e boletins individuais.</td>
+                <td class="py-2.5 px-4"><strong>Mesmo material e cronograma do Pré-Vestibular</strong>, revisão intensiva + simulados estratégicos.</td>
+                <td class="py-2.5 px-4">Simulados semanais + <strong>Sábado Smart</strong>, <strong>MAT+</strong> e método patenteado <strong>EMAP (TRI+)</strong>.</td>
+              </tr>
+              <tr class="bg-slate-50/50">
+                <td class="py-2.5 px-4 font-bold text-slate-700">Investimento <span class="dynamic-year-text">2027</span></td>
+                <td class="py-2.5 px-4">
+                  <span class="font-extrabold text-slate-900">Curso: 12x <span id="tbl-em12-curso">R$ 1.750,00</span></span><br/>
+                  <span class="text-slate-600">Material: 12x <span id="tbl-em12-mat">R$ 240,00</span></span>
+                </td>
+                <td class="py-2.5 px-4">
+                  <span class="font-extrabold text-slate-900">Curso: 12x <span id="tbl-em3-curso">R$ 1.840,00</span></span><br/>
+                  <span class="text-slate-600">Material: 12x <span id="tbl-em3-mat">R$ 270,00</span></span>
+                </td>
+                <td class="py-2.5 px-4">
+                  <span class="font-extrabold text-[#1F5E33]">Curso: 12x <span id="tbl-pv-curso">R$ 2.650,00</span></span><br/>
+                  <span class="text-slate-600">Material: 12x <span id="tbl-pv-mat">R$ 395,00</span></span>
+                </td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-4 font-bold text-slate-700">Concurso de Bolsas</td>
+                <td class="py-2.5 px-4" colspan="2">Porcentagem definida pela <strong>CLASSIFICAÇÃO</strong> do aluno no ranking.</td>
+                <td class="py-2.5 px-4">Porcentagem definida pelo <strong>RESULTADO / DESEMPENHO</strong> na prova.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Fluxo em 6 Passos para Quem Assume um Atendimento -->
+      <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="font-display font-bold text-sm text-slate-900">Como Assumir Qualquer Atendimento em 6 Passos</h3>
+          <span class="text-[11px] font-semibold text-slate-500">Padrão de Continuidade</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs">
+          <div class="p-3 rounded-lg bg-slate-50 border border-slate-200/80">
+            <span class="font-extrabold text-[#1F5E33]">1. Identifique a origem</span>
+            <p class="text-slate-600 mt-0.5">Pré-Vestibular, Ensino Médio (1ª/2ª ou Terceirão) ou Concurso de Bolsas.</p>
+          </div>
+          <div class="p-3 rounded-lg bg-slate-50 border border-slate-200/80">
+            <span class="font-extrabold text-[#1F5E33]">2. Localize a etapa atual</span>
+            <p class="text-slate-600 mt-0.5">Leia o histórico da conversa para nunca repetir uma mensagem já enviada.</p>
+          </div>
+          <div class="p-3 rounded-lg bg-slate-50 border border-slate-200/80">
+            <span class="font-extrabold text-[#1F5E33]">3. Veja o que já foi enviado</span>
+            <p class="text-slate-600 mt-0.5">Confira se já recebeu Flip-Book, estrutura de horários ou tabela de valores.</p>
+          </div>
+          <div class="p-3 rounded-lg bg-slate-50 border border-slate-200/80">
+            <span class="font-extrabold text-[#1F5E33]">4. Identifique a pendência</span>
+            <p class="text-slate-600 mt-0.5">Dúvida pedagógica, retorno de orçamento, visita presencial ou documentos.</p>
+          </div>
+          <div class="p-3 rounded-lg bg-slate-50 border border-slate-200/80">
+            <span class="font-extrabold text-[#1F5E33]">5. Envie o script certo</span>
+            <p class="text-slate-600 mt-0.5">Copie a mensagem da próxima etapa já personalizada com os nomes.</p>
+          </div>
+          <div class="p-3 rounded-lg bg-slate-50 border border-slate-200/80">
+            <span class="font-extrabold text-[#1F5E33]">6. Registre o próximo passo</span>
+            <p class="text-slate-600 mt-0.5">Anote a última interação e o combinado para o próximo contato.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABA 2: JORNADA PRÉ-VESTIBULAR -->
+    <section id="view-pre-vestibular" class="tab-view hidden space-y-3.5 animate-pop">
+      <div class="bg-white rounded-xl border border-slate-200 px-4 py-3 flex flex-wrap items-center justify-between gap-2 shadow-sm">
+        <div>
+          <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#1F5E33]">Fleming Medicina Floripa</span>
+          <h2 class="font-display font-bold text-base text-slate-900">Jornada Comercial • Pré-Vestibular (8 Etapas)</h2>
+        </div>
+        <div class="flex items-center gap-2 text-xs">
+          <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-[#1F5E33] font-bold">36 Turnos • Sábado Smart • MAT+ • EMAP</span>
+        </div>
+      </div>
+      <div id="container-pre-vestibular" class="grid grid-cols-1 lg:grid-cols-2 gap-3.5"></div>
+    </section>
+
+    <!-- ABA 3: JORNADA ENSINO MÉDIO & TERCEIRÃO -->
+    <section id="view-ensino-medio" class="tab-view hidden space-y-4 animate-pop">
+      <div class="bg-white rounded-xl border border-slate-200 px-4 py-3 flex flex-wrap items-center justify-between gap-2 shadow-sm">
+        <div>
+          <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#2563EB]">Colégio Fleming Florianópolis</span>
+          <h2 class="font-display font-bold text-base text-slate-900">Jornada Comercial • Ensino Médio (1ª, 2ª Série & Terceirão)</h2>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+          <span class="px-2 py-0.5 rounded bg-sky-50 text-sky-800 font-bold">1ª/2ª: 7h30–12h20 + AABB + Eletiva</span>
+          <span class="px-2 py-0.5 rounded bg-indigo-50 text-indigo-800 font-bold">3ª Série: 7h30–13h05</span>
+        </div>
+      </div>
+
+      <!-- Scripts do Ensino Médio e Terceirão -->
+      <div id="container-ensino-medio" class="grid grid-cols-1 lg:grid-cols-2 gap-3.5"></div>
+
+      <!-- Artes Oficiais de Apoio para WhatsApp (Ensino Médio) -->
+      <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2.5 border-b border-slate-100">
+          <div>
+            <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-purple-50 text-[#7C3AED] text-[10px] font-bold mb-1">
+              <i data-lucide="image" class="w-3 h-3"></i>
+              MATERIAIS VISUAIS DE APOIO • WHATSAPP
+            </span>
+            <h2 class="font-display font-bold text-sm sm:text-base text-slate-900">Artes Oficiais Ensino Médio — Quando Enviar & Download Direto</h2>
+            <p class="text-[11px] text-slate-500">Baixe a imagem pronta para anexar no WhatsApp ou visualize em tela cheia durante o atendimento.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+          
+          <!-- Arte 3: Capa / Prova Social (Enviar na Etapa 1 - Primeiro Contato EM) -->
+          <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-3 flex flex-col justify-between gap-2.5">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-1.5">
+                <span class="px-2 py-0.5 rounded text-[10px] font-extrabold bg-sky-100 text-sky-800">Enviar na Etapa 1 (Abertura)</span>
+                <button onclick="openMediaPreview('arte3')" class="text-[11px] font-bold text-[#2563EB] hover:underline flex items-center gap-1">
+                  <i data-lucide="maximize-2" class="w-3 h-3"></i>
+                  <span>Ampliar</span>
+                </button>
+              </div>
+
+              <!-- Miniatura fiel da Arte 3 -->
+              <div onclick="openMediaPreview('arte3')" class="cursor-pointer rounded-xl overflow-hidden border border-sky-300 bg-[#25B7F3] p-3 text-white relative shadow-sm hover:opacity-95 transition select-none">
+                <div class="flex justify-center mb-1.5">
+                  <span class="px-2 py-0.5 rounded bg-[#F97316] text-[9px] font-extrabold uppercase tracking-tight leading-tight text-center">
+                    Do Ensino Médio ao <span class="text-amber-200">TOPO</span>
+                  </span>
+                </div>
+                <p class="text-center font-display font-extrabold text-[11px] leading-tight">
+                  UMA FORMAÇÃO <span class="text-[#1D4ED8] block text-sm">COMPLETA</span> PARA GRANDES CONQUISTAS
+                </p>
+                <div class="mt-2 bg-[#7C3AED] rounded-lg p-2 text-[10px] font-semibold leading-snug">
+                  "No Colégio Fleming, seu filho cresce por inteiro — com foco, propósito e acolhimento."
+                </div>
+                <div class="mt-1.5 text-center">
+                  <span class="inline-block px-2 py-0.5 rounded bg-[#7C3AED] text-[9px] font-bold">
+                    Lívia Massarani • BIXO MEDICINA UFCSPA
+                  </span>
+                </div>
+              </div>
+
+              <div>
+                <h3 class="font-display font-bold text-xs text-slate-900">Arte 3 • Formação Completa & Aprovação</h3>
+                <p class="text-[11px] text-slate-600 mt-0.5 leading-snug">
+                  <strong>Momento ideal:</strong> Logo na <strong>Etapa 1</strong> (apresentação do Ensino Médio), para gerar identificação imediata nos pais e prova social real.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-1.5 pt-1">
+              <button onclick="downloadOfficialArt('arte3')" class="flex-1 inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-[#1F5E33] hover:bg-[#164525] text-white transition">
+                <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                <span>Baixar Imagem</span>
+              </button>
+              <button onclick="copyArtCaption('arte3', this)" class="inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 transition" title="Copiar legenda para enviar junto com a imagem">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                <span>Legenda</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Arte 1: O que o Fleming entrega - Parte 1 (Enviar na Etapa 2 - Diferenciais) -->
+          <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-3 flex flex-col justify-between gap-2.5">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-1.5">
+                <span class="px-2 py-0.5 rounded text-[10px] font-extrabold bg-rose-100 text-rose-800">Enviar na Etapa 2 (Diferenciais)</span>
+                <button onclick="openMediaPreview('arte1')" class="text-[11px] font-bold text-[#2563EB] hover:underline flex items-center gap-1">
+                  <i data-lucide="maximize-2" class="w-3 h-3"></i>
+                  <span>Ampliar</span>
+                </button>
+              </div>
+
+              <!-- Miniatura fiel da Arte 1 -->
+              <div onclick="openMediaPreview('arte1')" class="cursor-pointer rounded-xl overflow-hidden border border-rose-300 bg-[#F43F3F] p-3 text-white relative shadow-sm hover:opacity-95 transition select-none">
+                <p class="font-display font-extrabold text-xs leading-tight mb-2">O QUE O FLEMING ENTREGA DE VERDADE? *</p>
+                <div class="space-y-1 text-[9px] font-bold">
+                  <div class="bg-[#10B981] px-2 py-1 rounded">SIMULADOS ESTRATÉGICOS DESDE O 1º ANO</div>
+                  <div class="bg-[#2563EB] px-2 py-1 rounded">ESPAÇO DE CRESCIMENTO</div>
+                  <div class="bg-[#7C3AED] px-2 py-1 rounded">EXCELÊNCIA ACADÊMICA + HUMANO</div>
+                  <div class="bg-white text-slate-900 px-2 py-1 rounded">PROJETO DE REDAÇÃO EXCLUSIVO</div>
+                </div>
+              </div>
+
+              <div>
+                <h3 class="font-display font-bold text-xs text-slate-900">Arte 1 • Simulados, Ambiente & Redação</h3>
+                <p class="text-[11px] text-slate-600 mt-0.5 leading-snug">
+                  <strong>Momento ideal:</strong> Na <strong>Etapa 2</strong> ou quando os pais perguntarem sobre simulados, redação e preparação desde o 1º ano.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-1.5 pt-1">
+              <button onclick="downloadOfficialArt('arte1')" class="flex-1 inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-[#1F5E33] hover:bg-[#164525] text-white transition">
+                <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                <span>Baixar Imagem</span>
+              </button>
+              <button onclick="copyArtCaption('arte1', this)" class="inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 transition" title="Copiar legenda para enviar junto com a imagem">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                <span>Legenda</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Arte 2: O que o Fleming entrega - Parte 2 (Enviar na Etapa 2 / Quebra de Objeção) -->
+          <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-3 flex flex-col justify-between gap-2.5">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-1.5">
+                <span class="px-2 py-0.5 rounded text-[10px] font-extrabold bg-purple-100 text-purple-800">Etapa 2 / Acolhimento</span>
+                <button onclick="openMediaPreview('arte2')" class="text-[11px] font-bold text-[#2563EB] hover:underline flex items-center gap-1">
+                  <i data-lucide="maximize-2" class="w-3 h-3"></i>
+                  <span>Ampliar</span>
+                </button>
+              </div>
+
+              <!-- Miniatura fiel da Arte 2 -->
+              <div onclick="openMediaPreview('arte2')" class="cursor-pointer rounded-xl overflow-hidden border border-purple-300 bg-[#8B3DFF] p-3 text-white relative shadow-sm hover:opacity-95 transition select-none">
+                <p class="font-display font-extrabold text-xs leading-tight mb-2">O QUE O FLEMING ENTREGA DE VERDADE? *</p>
+                <div class="space-y-1.5 text-[9px] font-bold">
+                  <div class="bg-white text-slate-900 px-2 py-1.5 rounded">ACOMPANHAMENTO INDIVIDUALIZADO (Planos + Boletins)</div>
+                  <div class="bg-[#25B7F3] px-2 py-1.5 rounded">PROJETO DE VIDA VOLTADO PARA A CARREIRA</div>
+                  <div class="bg-[#F43F3F] px-2 py-1.5 rounded">PROFESSORES DE EXCELÊNCIA E VÍNCULO</div>
+                </div>
+              </div>
+
+              <div>
+                <h3 class="font-display font-bold text-xs text-slate-900">Arte 2 • Planos Individuais & Professores</h3>
+                <p class="text-[11px] text-slate-600 mt-0.5 leading-snug">
+                  <strong>Momento ideal:</strong> Logo após a Arte 1 na <strong>Etapa 2</strong>, ou quando a família demonstrar receio de "escola grande demais / falta de atenção individual".
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-1.5 pt-1">
+              <button onclick="downloadOfficialArt('arte2')" class="flex-1 inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-[#1F5E33] hover:bg-[#164525] text-white transition">
+                <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                <span>Baixar Imagem</span>
+              </button>
+              <button onclick="copyArtCaption('arte2', this)" class="inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 transition" title="Copiar legenda para enviar junto com a imagem">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                <span>Legenda</span>
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ABA 4: CONCURSO DE BOLSAS -->
+    <section id="view-concurso" class="tab-view hidden space-y-3.5 animate-pop">
+      <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <span class="text-[10px] font-extrabold uppercase tracking-wider text-purple-700">Captação & Conversão</span>
+          <h2 class="font-display font-bold text-base text-slate-900">Jornada Comercial • Concurso de Bolsas <span class="dynamic-year-text">2027</span></h2>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+          <div class="px-3 py-1.5 rounded-lg bg-blue-50 border border-blue-200 text-blue-900">
+            <strong>Ensino Médio:</strong> Bolsa definida pela <strong>CLASSIFICAÇÃO</strong> no ranking.
+          </div>
+          <div class="px-3 py-1.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-900">
+            <strong>Pré-Vestibular:</strong> Bolsa definida pelo <strong>RESULTADO</strong> na prova.
+          </div>
+        </div>
+      </div>
+      <div id="container-concurso" class="grid grid-cols-1 lg:grid-cols-2 gap-3.5"></div>
+    </section>
+
+    <!-- ABA 5: MAPA DE APRESENTAÇÃO DA UNIDADE (TOUR PRESENCIAL) -->
+    <section id="view-mapa-unidade" class="tab-view hidden space-y-4 animate-pop">
+      <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#1F5E33]">Roteiro Padrão de Visita Presencial</span>
+          <h2 class="font-display font-bold text-base text-slate-900">Mapa de Apresentação da Unidade • Rua Jerônimo Coelho, 364</h2>
+          <p class="text-xs text-slate-500">Sequência obrigatória para manter o mesmo padrão de encantamento, mesmo na ausência da coordenação.</p>
+        </div>
+        <button onclick="copyQuickLink('address', this)" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 transition">
+          <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+          <span>Copiar Endereço Completo</span>
+        </button>
+      </div>
+
+      <!-- Os 5 Momentos da Visita -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-3.5">
+        <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm space-y-1.5">
+          <span class="px-2 py-0.5 rounded bg-emerald-50 text-[#1F5E33] text-[10px] font-extrabold">MOMENTO 1 • ACOLHIMENTO (5 min)</span>
+          <h3 class="font-display font-bold text-sm text-slate-900">Recepção Calorosa & Conexão Inicial</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Receba a família pelo nome logo na entrada, ofereça água/café e conduza para uma mesa tranquila. Antes de falar de estrutura ou preço, valide o objetivo do estudante (curso desejado, faculdade alvo e momento escolar atual).
+          </p>
+        </div>
+
+        <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm space-y-1.5">
+          <span class="px-2 py-0.5 rounded bg-sky-50 text-sky-800 text-[10px] font-extrabold">MOMENTO 2 • DIAGNÓSTICO (10 min)</span>
+          <h3 class="font-display font-bold text-sm text-slate-900">Escuta Ativa da Rotina e Dificuldades</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Investigue onde o aluno estuda hoje, como lida com simulados e redação, quais matérias mais travam e qual a disponibilidade de horário. Use essas respostas para personalizar todo o tour físico pela unidade.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm space-y-1.5">
+          <span class="px-2 py-0.5 rounded bg-purple-50 text-purple-800 text-[10px] font-extrabold">MOMENTO 3 • TOUR GUIADO NA UNIDADE (15 min)</span>
+          <h3 class="font-display font-bold text-sm text-slate-900">Apresentação dos Ambientes de Alta Performance</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Mostre as salas de aula climatizadas, os espaços de estudo individual/monitoria, a estrutura de atendimento de Redação e as áreas de convivência — destacando como o ambiente inspira foco e acolhimento sem dispersão.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm space-y-1.5">
+          <span class="px-2 py-0.5 rounded bg-amber-50 text-amber-800 text-[10px] font-extrabold">MOMENTO 4 • MATERIAL & METODOLOGIA NA MÃO (10 min)</span>
+          <h3 class="font-display font-bold text-sm text-slate-900">Demonstração Física dos Livros e Ferramentas</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Entregue os livros didáticos físicos para pais e aluno folhearem (mostrando os exercícios mapeados por nível e autoria dos próprios professores). Apresente o boletim individualizado, Sábado Smart, MAT+ e EMAP (TRI+).
+          </p>
+        </div>
+
+        <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm space-y-1.5 lg:col-span-2">
+          <span class="px-2 py-0.5 rounded bg-rose-50 text-rose-800 text-[10px] font-extrabold">MOMENTO 5 • PROPOSTA & FECHAMENTO (10 min)</span>
+          <h3 class="font-display font-bold text-sm text-slate-900">Apresentação de Valores & Garantia de Vaga</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Somente após gerar valor pedagógico completo, apresente o investimento da série/curso, explique a condição vigente (1º pagamento em janeiro a partir de dezembro ou antecipação de 30% antes de dezembro) e encaminhe para reserva/matrícula com data combinada.
+          </p>
+        </div>
+      </div>
+
+      <!-- Os 7 Pilares Oficiais Fleming -->
+      <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm space-y-3">
+        <h3 class="font-display font-bold text-sm text-slate-900">Os 7 Pilares Oficiais ("O que o Fleming entrega de verdade?")</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs">
+          <div class="p-3 rounded-lg bg-emerald-50 border border-emerald-200">
+            <strong class="text-emerald-900 block">1. Simulados Estratégicos</strong>
+            <span class="text-emerald-800">Desde o 1º ano com rotina de alto desempenho e análise real.</span>
+          </div>
+          <div class="p-3 rounded-lg bg-blue-50 border border-blue-200">
+            <strong class="text-blue-900 block">2. Espaço de Crescimento</strong>
+            <span class="text-blue-800">Ambientes planejados que inspiram foco e motivam o estudante.</span>
+          </div>
+          <div class="p-3 rounded-lg bg-purple-50 border border-purple-200">
+            <strong class="text-purple-900 block">3. Excelência + Humano</strong>
+            <span class="text-purple-800">Rigor acadêmico equilibrado com desenvolvimento humano.</span>
+          </div>
+          <div class="p-3 rounded-lg bg-slate-50 border border-slate-300">
+            <strong class="text-slate-900 block">4. Projeto de Redação</strong>
+            <span class="text-slate-700">Central tecnológica e metodologia exclusiva para todas as bancas.</span>
+          </div>
+          <div class="p-3 rounded-lg bg-amber-50 border border-amber-200">
+            <strong class="text-amber-900 block">5. Acompanhamento Individual</strong>
+            <span class="text-amber-800">Planos de estudo + boletins personalizados por aluno.</span>
+          </div>
+          <div class="p-3 rounded-lg bg-sky-50 border border-sky-200">
+            <strong class="text-sky-900 block">6. Projeto de Vida</strong>
+            <span class="text-sky-800">Orientação voltada para carreira e planejamento com propósito.</span>
+          </div>
+          <div class="p-3 rounded-lg bg-rose-50 border border-rose-200 sm:col-span-2">
+            <strong class="text-rose-900 block">7. Professores de Excelência</strong>
+            <span class="text-rose-800">Experiência de sala de aula, autoria do material didático e vínculo real com os alunos.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABA 6: SIMULADOR, OBJEÇÕES & DOCUMENTOS -->
+    <section id="view-ferramentas" class="tab-view hidden space-y-4 animate-pop">
+      
+      <!-- Linha Superior: Calculadora de Proposta + Documentos -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        
+        <!-- Calculadora de Proposta Comercial -->
+        <div class="lg:col-span-7 bg-white rounded-xl border border-slate-200 p-4 shadow-sm space-y-3">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <div>
+              <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#1F5E33]">Proposta Pronta p/ WhatsApp</span>
+              <h2 class="font-display font-bold text-sm sm:text-base text-slate-900">Simulador Comercial • Ciclo <span class="dynamic-year-text">2027</span></h2>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">Segmento / Turma</label>
+              <select id="sim-segment" onchange="updateSimulator()" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-slate-50 font-semibold text-slate-800 focus:outline-none focus:border-[#1F5E33]">
+                <option value="pv">Pré-Vestibular (Fleming Medicina)</option>
+                <option value="em3">3ª Série Ensino Médio (Terceirão)</option>
+                <option value="em12">1ª e 2ª Série Ensino Médio</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">Momento da Matrícula</label>
+              <select id="sim-timing" onchange="updateSimulator()" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-slate-50 font-semibold text-slate-800 focus:outline-none focus:border-[#1F5E33]">
+                <option value="from_dec">A partir de Dezembro (1º pgto em Janeiro)</option>
+                <option value="pre_dec">Antes de Dezembro (30% antecipado integral)</option>
+              </select>
+            </div>
+
+            <div class="sm:col-span-2 bg-slate-50 p-3 rounded-lg border border-slate-200 space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <label for="sim-discount-input" class="font-bold text-slate-700">Percentual de Bolsa / Desconto (%):</label>
+                <div class="flex items-center gap-1.5">
+                  <input
+                    id="sim-discount-input"
+                    type="number"
+                    min="0"
+                    max="100"
+                    step="0.5"
+                    value="0"
+                    oninput="syncDiscountFromInput(this.value)"
+                    class="w-20 px-2 py-1 text-right font-extrabold text-sm text-[#1F5E33] bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-[#1F5E33]"
+                  />
+                  <span class="font-bold text-slate-600">%</span>
+                </div>
+              </div>
+              <input
+                id="sim-discount-range"
+                type="range"
+                min="0"
+                max="100"
+                step="1"
+                value="0"
+                oninput="syncDiscountFromRange(this.value)"
+                class="w-full accent-[#1F5E33] cursor-pointer"
+              />
+              <div class="flex flex-wrap gap-1.5 pt-0.5">
+                <button type="button" onclick="setSimDiscount(0)" class="px-2 py-0.5 rounded bg-white border border-slate-200 hover:bg-slate-100 text-[11px] font-bold">0% (Integral)</button>
+                <button type="button" onclick="setSimDiscount(10)" class="px-2 py-0.5 rounded bg-white border border-slate-200 hover:bg-slate-100 text-[11px] font-bold">10%</button>
+                <button type="button" onclick="setSimDiscount(15)" class="px-2 py-0.5 rounded bg-white border border-slate-200 hover:bg-slate-100 text-[11px] font-bold">15%</button>
+                <button type="button" onclick="setSimDiscount(20)" class="px-2 py-0.5 rounded bg-white border border-slate-200 hover:bg-slate-100 text-[11px] font-bold">20%</button>
+                <button type="button" onclick="setSimDiscount(30)" class="px-2 py-0.5 rounded bg-white border border-slate-200 hover:bg-slate-100 text-[11px] font-bold">30%</button>
+                <button type="button" onclick="setSimDiscount(50)" class="px-2 py-0.5 rounded bg-white border border-slate-200 hover:bg-slate-100 text-[11px] font-bold">50%</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Resumo Numérico -->
+          <div id="sim-summary-cards" class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs"></div>
+
+          <!-- Texto Gerado para WhatsApp -->
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bold text-slate-600">Mensagem Formatada para WhatsApp:</span>
+              <button onclick="copySimulatorMessage(this)" class="inline-flex items-center gap-1 px-3 py-1 rounded-lg text-xs font-bold bg-[#1F5E33] hover:bg-[#164525] text-white transition">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                <span>Copiar Proposta</span>
+              </button>
+            </div>
+            <div id="sim-whatsapp-preview" class="script-box text-xs bg-slate-50 p-3 rounded-lg border border-slate-200 text-slate-800 leading-relaxed"></div>
+          </div>
+        </div>
+
+        <!-- Documentos para Matrícula & Checklist de Passagem de Bastão -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h3 class="font-display font-bold text-sm text-slate-900">Documentos para Matrícula</h3>
+              <button onclick="copyQuickLink('docs', this)" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 transition">
+                <i data-lucide="copy" class="w-3 h-3"></i>
+                <span>Copiar Lista</span>
+              </button>
+            </div>
+            <div class="text-xs space-y-2">
+              <div class="p-2.5 rounded-lg bg-emerald-50/70 border border-emerald-200">
+                <strong class="text-[#1F5E33] block mb-1">Envio Imediato (Para efetivar matrícula):</strong>
+                <ul class="space-y-0.5 text-slate-700">
+                  <li>• Foto do documento do <strong>ALUNO</strong> e do <strong>RESPONSÁVEL</strong></li>
+                  <li>• Comprovante de residência</li>
+                  <li>• E-mail e celular do aluno e do responsável</li>
+                  <li>• Atestado de Matrícula da escola atual</li>
+                </ul>
+              </div>
+              <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
+                <strong class="text-slate-700 block mb-1">Documentos da escola atual (podem ser enviados depois):</strong>
+                <ul class="space-y-0.5 text-slate-600">
+                  <li>• Declaração de Transferência</li>
+                  <li>• Histórico Escolar</li>
+                  <li>• Carta de Adimplência</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Checklist Interativo de Passagem de Bastão -->
+          <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm space-y-2.5">
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="font-display font-bold text-sm text-slate-900">Checklist do Lead (Passagem de Bastão)</h3>
+                <p class="text-[11px] text-slate-500"><span id="checklist-progress-text">0/11 concluídos</span></p>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button onclick="resetChecklist()" class="px-2 py-1 rounded text-[11px] font-semibold text-slate-500 hover:bg-slate-100">Limpar</button>
+                <button onclick="copyChecklistStatus(this)" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-[#1F5E33] text-white hover:bg-[#164525]">
+                  <i data-lucide="clipboard-check" class="w-3 h-3"></i>
+                  <span>Copiar Status</span>
+                </button>
+              </div>
+            </div>
+            <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+              <div id="checklist-progress-bar" class="h-full bg-[#1F5E33] transition-all duration-300" style="width: 0%"></div>
+            </div>
+            <div id="container-checklist" class="space-y-1 max-h-56 overflow-y-auto pr-1"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Matriz de Contorno de Objeções -->
+      <div class="space-y-2.5">
+        <div class="flex items-center justify-between">
+          <h3 class="font-display font-bold text-sm sm:text-base text-slate-900">Matriz de Contorno de Objeções & Argumentos Específicos</h3>
+          <span class="text-[11px] text-slate-500">Respostas prontas para destravar negociações</span>
+        </div>
+        <div id="container-objections" class="grid grid-cols-1 lg:grid-cols-2 gap-3.5"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- RODAPÉ DISCRETO -->
+  <footer class="bg-white border-t border-slate-200 py-3 px-4 mt-8 pb-16">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
+      <span><strong>Colégio Fleming Florianópolis</strong> • Playbook Comercial Permanente (<span class="dynamic-year-text">2027</span>)</span>
+      <button onclick="openConfigModal()" class="font-bold text-[#1F5E33] hover:underline">Atualizar Valores / Ano Letivo</button>
+    </div>
+  </footer>
+
+  <!-- TOAST DE NOTIFICAÇÃO -->
+  <div id="toast-notification" class="fixed bottom-16 right-4 z-50 hidden items-center gap-2 bg-slate-900 text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow-xl animate-pop">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+    <span id="toast-message">Copiado com sucesso!</span>
+  </div>
+
+  <!-- ASSISTENTE IA FLUTUANTE DO PLAYBOOK -->
+  <div id="ai-assistant-panel" class="fixed bottom-16 right-4 z-50 hidden w-[92vw] max-w-md bg-white rounded-2xl border border-slate-200 shadow-2xl overflow-hidden flex flex-col animate-pop">
+    <div class="px-4 py-3 bg-[#1F5E33] text-white flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <div class="p-1.5 rounded-lg bg-white/15">
+          <i data-lucide="sparkles" class="w-4 h-4 text-amber-300"></i>
+        </div>
+        <div>
+          <h3 class="font-display font-bold text-xs sm:text-sm leading-tight">Assistente IA • Playbook Fleming</h3>
+          <p class="text-[10px] text-emerald-100">Digite sua dúvida livremente para consultar regras e valores</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-1">
+        <button onclick="clearAiChat()" class="p-1.5 rounded-lg hover:bg-white/15 text-emerald-100 text-[10px] font-bold" title="Limpar conversa">Limpar</button>
+        <button onclick="toggleAiAssistant()" class="p-1.5 rounded-lg hover:bg-white/15 text-white" title="Fechar">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Área de Mensagens -->
+    <div id="ai-chat-messages" class="p-3.5 space-y-2.5 max-h-80 overflow-y-auto text-xs bg-slate-50/40">
+      <div class="bg-white border border-slate-200 rounded-xl p-3 text-slate-700 leading-relaxed shadow-sm">
+        Olá! 👋 Digite abaixo <strong>qualquer dúvida específica</strong> sobre valores (<span class="dynamic-year-text">2027</span>), regras de pagamento, horários, documentação ou peça para eu redigir uma resposta personalizada para você enviar ao cliente.
+      </div>
+    </div>
+
+    <!-- Campo de Pergunta Própria em Destaque -->
+    <form onsubmit="submitAiQuestion(event)" class="p-3 bg-white border-t border-slate-200 space-y-1.5">
+      <label for="ai-question-input" class="block text-[10px] font-extrabold uppercase tracking-wider text-slate-500">Escreva sua pergunta:</label>
+      <div class="flex items-center gap-2">
+        <input
+          id="ai-question-input"
+          type="text"
+          placeholder="Digite aqui sua dúvida livremente..."
+          class="flex-1 px-3 py-2 text-xs bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1F5E33]/20 focus:border-[#1F5E33]"
+          required
+        />
+        <button
+          id="ai-send-btn"
+          type="submit"
+          class="inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-[#1F5E33] hover:bg-[#164525] text-white text-xs font-bold transition disabled:opacity-50"
+          title="Enviar pergunta"
+        >
+          <span>Perguntar</span>
+          <i data-lucide="send" class="w-3.5 h-3.5"></i>
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <!-- MODAL DE GESTÃO / EDIÇÃO PERMANENTE -->
+  <div id="config-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4" onclick="if(event.target===this) closeConfigModal()">
+    <div class="bg-white rounded-2xl max-w-2xl w-full border border-slate-200 shadow-2xl overflow-hidden animate-pop">
+      <div class="px-6 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+        <div>
+          <h3 class="font-display font-bold text-base text-slate-900">Painel de Atualização Permanente do Playbook</h3>
+          <p class="text-xs text-slate-500">Altere o ano letivo, valores ou links e baixe o HTML atualizado sem precisar editar código.</p>
+        </div>
+        <button onclick="closeConfigModal()" class="p-1.5 rounded-lg hover:bg-slate-200 text-slate-600">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-4 max-h-[70vh] overflow-y-auto text-xs">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Ano Letivo Vigente</label>
+            <input id="cfg-year" type="text" class="w-full px-3 py-2 rounded-lg border border-slate-300 font-bold" />
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Telefone/WhatsApp Secretaria</label>
+            <input id="cfg-secretary" type="text" class="w-full px-3 py-2 rounded-lg border border-slate-300 font-semibold" />
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Link Flip-Book Oficial</label>
+            <input id="cfg-flipbook" type="text" class="w-full px-3 py-2 rounded-lg border border-slate-300 font-semibold" />
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Link Copiloto Comercial (CRM)</label>
+            <input id="cfg-copilot" type="text" class="w-full px-3 py-2 rounded-lg border border-slate-300 font-semibold" />
+          </div>
+        </div>
+
+        <div class="border-t border-slate-200 pt-3">
+          <h4 class="font-display font-bold text-slate-900 mb-2">Tabela de Valores (12 parcelas)</h4>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block font-semibold text-slate-600 mb-1">PV Curso (R$)</label>
+              <input id="cfg-pv-curso" type="number" step="0.01" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 font-bold" />
+            </div>
+            <div>
+              <label class="block font-semibold text-slate-600 mb-1">PV Material (R$)</label>
+              <input id="cfg-pv-mat" type="number" step="0.01" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 font-bold" />
+            </div>
+            <div>
+              <label class="block font-semibold text-slate-600 mb-1">Terceirão Curso (R$)</label>
+              <input id="cfg-em3-curso" type="number" step="0.01" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 font-bold" />
+            </div>
+            <div>
+              <label class="block font-semibold text-slate-600 mb-1">Terceirão Mat. (R$)</label>
+              <input id="cfg-em3-mat" type="number" step="0.01" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 font-bold" />
+            </div>
+            <div>
+              <label class="block font-semibold text-slate-600 mb-1">1ª/2ª Série Curso (R$)</label>
+              <input id="cfg-em12-curso" type="number" step="0.01" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 font-bold" />
+            </div>
+            <div>
+              <label class="block font-semibold text-slate-600 mb-1">1ª/2ª Série Mat. (R$)</label>
+              <input id="cfg-em12-mat" type="number" step="0.01" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 font-bold" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
+        <button onclick="resetSiteConfig()" class="px-3 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-200 transition">
+          Restaurar Padrão Inicial
+        </button>
+        <div class="flex items-center gap-2">
+          <button onclick="saveSiteConfig(false)" class="px-4 py-2 rounded-xl text-xs font-bold bg-white border border-slate-300 hover:bg-slate-100 text-slate-800 transition">
+            Salvar Neste Navegador
+          </button>
+          <button onclick="saveSiteConfig(true)" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-extrabold bg-[#1F5E33] hover:bg-[#164525] text-white shadow-sm transition">
+            <i data-lucide="download" class="w-4 h-4"></i>
+            <span>Aplicar & Baixar HTML Atualizado</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DE VISUALIZAÇÃO AMPLIADA DAS ARTES OFICIAIS -->
+  <div id="media-preview-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/75 backdrop-blur-sm p-4" onclick="if(event.target===this) closeMediaPreview()">
+    <div class="bg-white rounded-2xl max-w-md w-full border border-slate-200 shadow-2xl overflow-hidden animate-pop">
+      <div class="px-4 py-3 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+        <span id="media-modal-title" class="font-display font-bold text-xs text-slate-800">Visualização da Arte Oficial</span>
+        <button onclick="closeMediaPreview()" class="p-1.5 rounded-lg hover:bg-slate-200 text-slate-600 transition">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div id="media-modal-body" class="p-4 flex justify-center bg-slate-100 max-h-[70vh] overflow-y-auto"></div>
+      <div class="px-4 py-3 bg-white border-t border-slate-200 flex items-center justify-between gap-2">
+        <button id="media-modal-caption-btn" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 transition">
+          <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+          <span>Copiar Legenda</span>
+        </button>
+        <button id="media-modal-download-btn" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-extrabold bg-[#1F5E33] hover:bg-[#164525] text-white shadow-sm transition">
+          <i data-lucide="download" class="w-3.5 h-3.5"></i>
+          <span>Baixar PNG p/ WhatsApp</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CONFIGURAÇÃO PERMANENTE & ESTADO DA APLICAÇÃO
+    // =========================================================================
+    const DEFAULT_CONFIG = {
+      year: '2027',
+      secretaryPhone: '(48) 3224-1380',
+      flipbookUrl: 'https://heyzine.com/flip-book/fleming#page/1',
+      copilotUrl: 'https://n8n.flemingfloripa.com.br/webhook/copiloto',
+      address: 'Rua Jerônimo Coelho, 364 - Centro, Florianópolis - SC',
+      prices: {
+        pvCurso: 2650,
+        pvMat: 395,
+        em3Curso: 1840,
+        em3Mat: 270,
+        em12Curso: 1750,
+        em12Mat: 240,
+        bolsaPvCurso: 1385.5,
+        bolsaPvMat: 230
+      }
+    };
+
+    function loadSiteConfig() {
+      try {
+        const saved = localStorage.getItem('fleming_playbook_config_v1');
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          return {
+            ...DEFAULT_CONFIG,
+            ...parsed,
+            prices: { ...DEFAULT_CONFIG.prices, ...(parsed.prices || {}) }
+          };
+        }
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_CONFIG));
+    }
+
+    let siteConfig = loadSiteConfig();
+
+    const state = {
+      consultantName: localStorage.getItem('fleming_consultant_name') || '',
+      leadName: '',
+      scriptModes: {},
+      checklist: JSON.parse(localStorage.getItem('fleming_lead_checklist') || '{}'),
+      simDiscount: 0
+    };
+
+    // =========================================================================
+    // FORMATAÇÃO E UTILITÁRIOS
+    // =========================================================================
+    function formatBRL(val) {
+      return Number(val || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function normalizeText(str) {
+      return String(str || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '');
+    }
+
+    function formatScript(rawText) {
+      const consultant = state.consultantName.trim() || '[NOME]';
+      const lead = state.leadName.trim() || '[ALUNO]';
+      const p = siteConfig.prices;
+      return String(rawText || '')
+        .replace(/\[NOME\]/g, consultant)
+        .replace(/\[ALUNO\]/g, lead)
+        .replace(/\[ANO\]/g, siteConfig.year)
+        .replace(/\[FLIPBOOK\]/g, siteConfig.flipbookUrl)
+        .replace(/\[SECRETARIA\]/g, siteConfig.secretaryPhone)
+        .replace(/\[ENDERECO\]/g, siteConfig.address)
+        .replace(/\[PV_CURSO\]/g, formatBRL(p.pvCurso))
+        .replace(/\[PV_MAT\]/g, formatBRL(p.pvMat))
+        .replace(/\[EM3_CURSO\]/g, formatBRL(p.em3Curso))
+        .replace(/\[EM3_MAT\]/g, formatBRL(p.em3Mat))
+        .replace(/\[EM12_CURSO\]/g, formatBRL(p.em12Curso))
+        .replace(/\[EM12_MAT\]/g, formatBRL(p.em12Mat))
+        .replace(/\[BOLSA_PV_CURSO\]/g, formatBRL(p.bolsaPvCurso))
+        .replace(/\[BOLSA_PV_MAT\]/g, formatBRL(p.bolsaPvMat));
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast-notification');
+      const label = document.getElementById('toast-message');
+      if (!toast || !label) return;
+      label.textContent = msg || 'Texto copiado!';
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2200);
+    }
+
+    function animateCopyButton(btnEl) {
+      if (!btnEl) return;
+      if (!btnEl.dataset.originalHtml) {
+        btnEl.dataset.originalHtml = btnEl.innerHTML;
+      }
+      btnEl.innerHTML = `<span class="inline-flex items-center gap-1 font-extrabold">✓ Texto copiado!</span>`;
+      btnEl.classList.add('ring-2', 'ring-emerald-400');
+      clearTimeout(btnEl._copyTimer);
+      btnEl._copyTimer = setTimeout(() => {
+        if (btnEl.dataset.originalHtml) {
+          btnEl.innerHTML = btnEl.dataset.originalHtml;
+        }
+        btnEl.classList.remove('ring-2', 'ring-emerald-400');
+      }, 2000);
+    }
+
+    function copyTextToClipboard(text, toastMsg, btnEl) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        animateCopyButton(btnEl);
+        showToast(toastMsg || 'Texto copiado!');
+      } catch (err) {
+        showToast('Não foi possível copiar automaticamente.');
+      }
+    }
+
+    // =========================================================================
+    // BASE DE CONHECIMENTO (JORNADAS, OBJEÇÕES E CHECKLIST)
+    // =========================================================================
+    const playbookData = {
+      preVestibular: [
+        {
+          id: 'pv-1',
+          badge: 'ETAPA 1 • PRIMEIRO CONTATO',
+          title: 'Recebimento do Lead & Abertura',
+          objective: 'Iniciar a conversa com acolhimento e identificar o interesse do aluno.',
+          nextStep: 'Aguardar resposta e identificar o momento acadêmico.',
+          optimized: `Olá, [ALUNO]! Tudo bem?\nMe chamo [NOME] e faço parte do time de atendimento do Fleming Medicina Floripa!\nRecebi seu interesse em conhecer nosso Pré-Vestibular [ANO]. Como posso te ajudar hoje?`,
+          original: `Bom dia, tudo bem?\nMe chamo [NOME] e sou do time de atendimento do Fleming Medicina Floripa!\nRecebi o seu cadastro para ter mais informações sobre nosso PRÉ-VESTIBULAR!\nComo posso ajudar você hoje?`
+        },
+        {
+          id: 'pv-2',
+          badge: 'ETAPA 2 • DIAGNÓSTICO',
+          title: 'Levantamento de Necessidades',
+          objective: 'Mapear perfil, base escolar e disponibilidade antes de falar de valores.',
+          nextStep: 'Registrar respostas para personalizar a apresentação do curso.',
+          optimized: `Para eu te apresentar o formato ideal do nosso Pré-Vestibular, me conta rapidinho:\n1. Você já concluiu o Ensino Médio? Quando e onde?\n2. Tem disponibilidade para estudar o dia todo ou apenas um turno?\n3. Quais disciplinas sente mais dificuldade hoje?\n4. Já prestou ENEM ou vestibular para Medicina? Qual?\n\nFico no aguardo para seguirmos!`,
+          original: `Te farei algumas perguntas para entender tua necessidade e então te apresentar o curso adequado.\n1. Já concluiu o Ensino Médio? Quando? Onde?\n2. Qual a tua disponibilidade de turno para estudar? O dia todo ou somente um turno? Qual turno?\n3. Quais disciplinas tens mais dificuldade?\n4. Você já fez ENEM ou algum vestibular para Medicina? Qual?\nAguardo tuas respostas e prosseguimos.`
+        },
+        {
+          id: 'pv-3',
+          badge: 'ETAPA 3 • METODOLOGIA & FLIP-BOOK',
+          title: 'Apresentação da Proposta Pedagógica',
+          objective: 'Gerar valor com a metodologia Fleming antes de apresentar investimento.',
+          nextStep: 'Retomar a conversa para validar dúvidas sobre o material.',
+          optimized: `Perfeito, [ALUNO]! Preparamos um material interativo exclusivo mostrando como funciona a metodologia Fleming, nossos resultados e nossa proposta de ensino:\n\n📖 Acesse aqui: [FLIPBOOK]\n\nDê uma olhada com calma e me conta aqui o que mais chamou sua atenção ou se ficou alguma dúvida, combinado?`,
+          original: `Preparamos um material exclusivo que mostra como funciona a metodologia Fleming, nossa visão e a proposta de ensino.\nAcesse aqui: [FLIPBOOK]\nDê uma olhada com calma e retorne aqui para comentar o que mais gostou e as dúvidas que ficaram, combinado?!`
+        },
+        {
+          id: 'pv-4',
+          badge: 'ETAPA 4 • ESTRUTURA DO CURSO',
+          title: 'Carga Horária, Sábado Smart, MAT+ e EMAP',
+          objective: 'Detalhar os 36 turnos e diferenciais exclusivos de alta performance.',
+          nextStep: 'Confirmar se a rotina atende à disponibilidade do estudante.',
+          optimized: `Nossa turma Pré-Vestibular em Florianópolis conta com **36 turnos semanais**, estruturados para máxima performance:\n\n• **Manhã (7h30 às 12h20):** 6 turnos de segunda a sexta com aulas regulares.\n• **Tardes (Ter, Qua e Qui):** 2 turnos destinados aos reforços de Redação, Matemática, Física, Química e Biologia.\n• **Sábado Smart:** Simulados semanais dos conteúdos das últimas 2 semanas com correção aos sábados (e simulados temáticos perto de cada vestibular).\n• **MAT+:** Aulas focadas em Matemática aplicada ao ENEM.\n• **EMAP:** Método patenteado de análise de dados do ENEM, foco em TRI+ e coerência pedagógica.\n\nEssa rotina encaixa bem no seu planejamento?`,
+          original: `O Curso em Florianópolis é composto por 36 turnos divididos da seguinte maneira:\n• 6 turnos pela manhã (7h30 às 12h20), de segunda a sexta-feira, com aulas tradicionais.\n• 2 turnos às terças, quartas e quintas-feiras no período da tarde, destinados aos reforços de redação, matemática, física, química e biologia.\n• São realizados simulados periódicos semanais dos conteúdos das últimas duas semanas, corrigidos nas aulas aos sábados (SÁBADO SMART). Perto de cada vestibular, os simulados são temáticos.\n• MAT+: aulas voltadas ao estudo da matemática aplicada à prova do ENEM.\n• EMAP: método de análise de dados e conteúdos da prova do ENEM, patenteado por um professor, com foco em análise de prova, TRI+ e coerência pedagógica.`
+        },
+        {
+          id: 'pv-5',
+          badge: 'ETAPA 5 • CONVITE VISITA PRESENCIAL',
+          title: 'Agendamento de Tour na Unidade (Resgate)',
+          objective: 'Aproximar leads que esfriaram ou querem conhecer a estrutura física.',
+          nextStep: 'Definir dia e horário na Rua Jerônimo Coelho, 364.',
+          optimized: `Olá, [ALUNO]! Gostaria de convidar você e sua família para uma visita presencial aqui no Colégio Fleming Floripa ([ENDERECO]).\n\nÉ um encontro sem compromisso, onde mostramos nossas salas, o material didático na prática e tiramos todas as dúvidas sobre a preparação [ANO].\n\nQual dia e horário ficam melhores para recebermos vocês esta semana?`,
+          original: `Gostaríamos de convidar sua família para uma visita presencial ao Colégio Fleming Floripa.\nNossa visita é sem compromisso e costuma ser bastante esclarecedora para as famílias.\nSerá um prazer recebê-los, apresentar nossa estrutura e compartilhar, de forma mais detalhada, nossa proposta pedagógica e os diferenciais do ensino oferecido.`
+        },
+        {
+          id: 'pv-6',
+          badge: 'ETAPA 6 • CONDIÇÕES COMERCIAIS',
+          title: 'Apresentação de Investimento [ANO]',
+          objective: 'Apresentar valores com clareza após contextualizar os diferenciais.',
+          nextStep: 'Verificar dúvidas financeiras e conduzir para matrícula ou visita.',
+          optimized: `Seguem as condições de investimento para o **Pré-Vestibular Fleming Medicina [ANO]**:\n\n• **Curso:** 12x de [PV_CURSO]\n• **Material Didático:** 12x de [PV_MAT]\n• **Início das parcelas:** Janeiro (matrículas a partir de dezembro) | *Antes de dezembro: antecipação de 30% da mensalidade integral, descontada na parcela de Janeiro.*\n\nFicou alguma dúvida sobre o investimento ou podemos avançar com a reserva da sua vaga?`,
+          original: `Valores Pré-Vestibular [ANO]:\n• Curso: 12x de [PV_CURSO].\n• Material: 12x de [PV_MAT].\n• Início do pagamento: janeiro.`
+        },
+        {
+          id: 'pv-7',
+          badge: 'ETAPA 7 • FOLLOW-UP / ACOMPANHAMENTO',
+          title: 'Retomada Estratégica Pós-Orçamento',
+          objective: 'Reativar o interesse sem pressão e conduzir para decisão.',
+          nextStep: 'Registrar retorno e próximo prazo combinado.',
+          optimized: `Oi, [ALUNO]! Tudo certo?\nPassando para saber o que você e sua família acharam da proposta do Pré-Vestibular [ANO] e se ficou alguma dúvida sobre os 36 turnos, simulados ou condições.\n\nSe quiser, podemos agendar uma conversa rápida aqui na unidade ([ENDERECO]) para olhar o material de perto. O que acha?`,
+          original: `Olá, [ALUNO]! Passando para acompanhar seu retorno sobre o Pré-Vestibular [ANO]. Conseguiu analisar a estrutura e os valores que enviamos? Estou à disposição para esclarecer qualquer dúvida e ajudar nos próximos passos.`
+        },
+        {
+          id: 'pv-8',
+          badge: 'ETAPA 8 • PÓS-MATRÍCULA',
+          title: 'Confirmação de Matrícula & Orientações',
+          objective: 'Orientar sobre assinatura eletrônica, boletos e canal da Secretaria.',
+          nextStep: 'Confirmar recebimento do contrato no e-mail do responsável.',
+          optimized: `Olá, [ALUNO]! Tudo bem?\nPassando para confirmar que sua matrícula no Fleming [ANO] foi concluída com sucesso! 🎉\n\n📌 **Informações importantes:**\n• **Contrato:** Enviado para o e-mail do responsável — pedimos a assinatura eletrônica o quanto antes para ativar a matrícula.\n• **Secretaria Oficial:** A partir de agora, solicitações de documentos e agendamentos são pelo WhatsApp/Fone **[SECRETARIA]**.\n• **Boletos Mensais:** Enviados mensalmente por e-mail e disponíveis no portal.\n\nSeja muito bem-vindo(a) ao time Fleming!`,
+          original: `Estamos passando para confirmar que a matrícula foi concluída com sucesso. Seguem algumas informações importantes:\nCONTRATO DE MATRÍCULA: O contrato foi enviado para o e-mail do responsável. Pedimos que realize a assinatura eletrônica o quanto antes, pois ela é essencial para ativar a matrícula e deixar o(a) aluno(a) apto(a) a iniciar as atividades.\nCONTATO DA SECRETARIA: A partir de agora, a Secretaria será o canal oficial para solicitações de documentos, dúvidas e agendamentos de reuniões. Telefone/WhatsApp: [SECRETARIA]\nBOLETOS MENSAIS: Os boletos serão enviados mensalmente para o e-mail do responsável. Caso prefira, também poderão ser acessados pelo portal.\nQualquer outra dúvida, estamos à disposição!`
+        }
+      ],
+      ensinoMedio: [
+        {
+          id: 'em-1',
+          badge: 'ETAPA 1 • PROPOSTA PEDAGÓGICA EM',
+          title: 'Abertura & Visão 1ª, 2ª e 3ª Série',
+          attachmentHint: 'Anexar Arte 3 (Formação Completa)',
+          objective: 'Explicar a preparação contínua desde o 1º ano até a revisão intensiva do 3º ano.',
+          nextStep: 'Identificar qual série o aluno vai cursar e enviar diferenciais.',
+          optimized: `Olá, [ALUNO]! Tudo bem?\nAqui é [NOME], do atendimento do **Colégio Fleming Florianópolis**.\n\nNossa proposta no Ensino Médio une acolhimento humano e preparação estratégica para o ENEM e principais vestibulares:\n• **1ª e 2ª Série:** Construção de base sólida percorrendo todo o conteúdo programático com simulados desde o 1º ano.\n• **3ª Série (Terceirão):** Revisão intensiva, resolução de questões, simulados estratégicos e acompanhamento individualizado.\n\nPara qual série você busca informações para [ANO]?`,
+          original: `A proposta pedagógica do Colégio Fleming é focada na preparação contínua e estratégica para o ENEM e os principais vestibulares do país.\nNos dois primeiros anos do Ensino Médio, os alunos percorrem de forma completa e aprofundada todo o conteúdo programático, garantindo uma base sólida de conhecimento.\nJá no terceiro ano, o foco se volta à revisão intensiva dos temas estudados, com ênfase na resolução de questões, simulados e estratégias específicas para a reta final do Ensino Médio e o desempenho nas provas externas.`
+        },
+        {
+          id: 'em-2',
+          badge: 'ETAPA 2 • MATERIAL & HORÁRIOS',
+          title: 'Material Próprio, Grade e Monitorias',
+          attachmentHint: 'Anexar Artes 1 e 2 (Entregas Fleming)',
+          objective: 'Apresentar autoria do material didático e rotina de horários por série.',
+          nextStep: 'Convidar para conhecer os livros e a unidade presencialmente.',
+          optimized: `Nosso material didático é **próprio e exclusivo**, escrito pelos próprios professores autores do Fleming, com questões catalogadas por nível de dificuldade (ENEM e vestibulares).\n\n⏰ **Rotina de Horários:**\n• **1ª e 2ª Série:** 7h30 às 12h20 (Seg a Sex) + 2 aulas de Ed. Física a cada 15 dias à tarde na AABB Coqueiros (com dispensa p/ atleta federado ou acompanhado) + 1 disciplina eletiva por semestre.\n• **3ª Série (Terceirão):** 7h30 às 13h05 (Seg a Sex), sem aulas obrigatórias à tarde.\n• **Monitorias no contraturno:** Reforços semanais de Matemática, Química, Física e Redação com horários definidos.\n\n📖 Conheça nossa metodologia no Flip-Book: [FLIPBOOK]`,
+          original: `Material didático próprio e exclusivo. Os livros são escritos pelos nossos professores autores, que trazem da sala de aula toda a experiência para a produção do material didático utilizado por todos os alunos do Ensino Médio. Com apoio do mapeamento de vestibulares, nossos guias e cadernos de provas contam com questões catalogadas por níveis de dificuldade, abrangendo o ENEM e as principais universidades do País.`
+        },
+        {
+          id: 'em-3',
+          badge: 'ETAPA 3 • ELETIVAS (1ª E 2ª SÉRIE)',
+          title: 'Explicação: Disciplina Eletiva do Novo Ensino Médio',
+          objective: 'Esclarecer dúvidas de pais/alunos sobre como funciona o itinerário formativo.',
+          nextStep: 'Retomar interesse na visita ou apresentação de valores.',
+          optimized: `Sobre o Novo Ensino Médio na **1ª e 2ª série**: além da Educação Física, o aluno cursa **1 disciplina eletiva por semestre** dentro do Itinerário Formativo.\n\nFunciona assim: a cada semestre abrimos **3 ou 4 opções de eletivas de áreas do conhecimento diferentes**, e o próprio estudante escolhe aquela que mais conversa com seus interesses e projetos de carreira!`,
+          original: `Além da educação física, os alunos da 1ª e 2ª série têm a disciplina eletiva do itinerário formativo do novo ensino médio. O aluno escolhe uma das opções de disciplina (geralmente 3 ou 4 opções de áreas do conhecimento diferentes) onde faz 1 disciplina por semestre.`
+        },
+        {
+          id: 'em-4',
+          badge: 'ETAPA 4 • CONDIÇÕES COMERCIAIS EM',
+          title: 'Tabela de Valores (1ª/2ª Série e Terceirão)',
+          objective: 'Apresentar valores claros conforme a série desejada.',
+          nextStep: 'Convidar para visita presencial ou envio de documentos de matrícula.',
+          optimized: `Seguem os valores do **Colégio Fleming Florianópolis [ANO]**:\n\n📘 **1ª e 2ª Série Ensino Médio:**\n• Curso: 12x de [EM12_CURSO] | Material: 12x de [EM12_MAT]\n\n🎓 **3ª Série Ensino Médio (Terceirão):**\n• Curso: 12x de [EM3_CURSO] | Material: 12x de [EM3_MAT]\n\n💳 **Pagamento:** A partir de dezembro, a 1ª parcela fica direto para Janeiro. (Antes de dezembro: antecipação de 30% sobre a mensalidade integral, descontada em Janeiro).\n\nQue tal agendarmos uma visita na unidade ([ENDERECO]) para vocês conhecerem o material didático?`,
+          original: `Valores Ensino Médio [ANO]:\n1ª e 2ª série: Curso 12x [EM12_CURSO] | Material 12x [EM12_MAT].\nTerceirão: Curso 12x [EM3_CURSO] | Material 12x [EM3_MAT].`
+        },
+        {
+          id: 'em-5',
+          badge: 'USO ESPECÍFICO • CONVERSÃO TERCEIRÃO',
+          title: 'Lead Procurou Pré-Vestibular, mas Ainda Vai Cursar o 3º Ano',
+          objective: 'Mostrar que o Terceirão entrega o mesmo material e cronograma do Pré-Vestibular com investimento menor.',
+          nextStep: 'Agendar visita presencial para comparar a grade do 3º ano.',
+          optimized: `[ALUNO], como você ainda vai cursar a **3ª Série do Ensino Médio**, temos uma excelente notícia: no **Terceirão Fleming** você utiliza **exatamente o mesmo material didático e cronograma do nosso Pré-Vestibular**, mas com valor subsidiado de Ensino Médio!\n\n• **Terceirão [ANO]:** 12x de [EM3_CURSO] + Material 12x de [EM3_MAT] (economia de mais de R$ 930/mês frente ao cursinho).\n• Horário das 7h30 às 13h05, sem aulas obrigatórias à tarde e com monitorias direcionadas.\n\nAssim você conclui o Ensino Médio já com preparação completa de cursinho em um único lugar. Vamos agendar uma visita para você conhecer?`,
+          original: `Como você ainda vai fazer o 3º ano do Ensino Médio, no Terceirão Fleming você utiliza o mesmo material e cronograma do Pré-Vestibular (12x [PV_CURSO] + [PV_MAT]), porém com subsídio nos valores do Ensino Médio: 12x [EM3_CURSO] de curso e 12x [EM3_MAT] de material.`
+        }
+      ],
+      concurso: [
+        {
+          id: 'cb-1',
+          badge: 'ETAPA 1 • INSCRIÇÃO CONFIRMADA',
+          title: 'Confirmação de Inscrição no Concurso',
+          objective: 'Confirmar recebimento da inscrição e manter o candidato aquecido.',
+          nextStep: 'Aguardar realização da prova e acompanhar divulgação do resultado.',
+          optimized: `Inscrição confirmada! 🎉\nOlá, [ALUNO]! Aqui é [NOME], do **Colégio Fleming Florianópolis**.\nRecebemos sua inscrição no **Concurso de Bolsas [ANO]**.\n\nFique de olho aqui no WhatsApp que enviaremos todas as orientações sobre data, horário e sala da prova. Qualquer dúvida, estou por aqui. Boa sorte!`,
+          original: `Inscrição confirmada!\nOlá! Recebemos sua inscrição no Concurso de Bolsas [ANO].\nAgora é só ficar de olho nas próximas informações sobre as etapas do concurso.\nQualquer dúvida, estamos à disposição.\nBoa sorte!`
+        },
+        {
+          id: 'cb-2',
+          badge: 'ETAPA 2 • PÓS-RESULTADO (RESGATE 15%)',
+          title: 'Condição Especial Pós-Concurso (Pré-Vestibular)',
+          objective: 'Converter candidatos que não ficaram entre os primeiros colocados com bolsa de 15%.',
+          nextStep: 'Acompanhar retorno e conduzir para matrícula ou visita.',
+          optimized: `Olá, [ALUNO]! Tudo bem? Aqui é [NOME], do **Fleming Medicina Floripa**.\nFicamos muito felizes com a sua participação no nosso Concurso de Bolsas!\n\nMesmo não tendo ficado entre os primeiros colocados desta vez, queremos muito ver você no nosso time em [ANO]. Por isso, liberei uma **condição especial com 15% de desconto** para você:\n\n• **Curso:** 12x de [BOLSA_PV_CURSO]\n• **Material:** 12x de [BOLSA_PV_MAT]\n\nPodemos reservar sua vaga com essa condição ou agendar uma visita aqui na unidade?`,
+          original: `Com base nesse resultado, você não ficou entre os primeiros colocados, mas queremos ajudar você!\nEstamos muito felizes por você ter participado e pelo seu interesse em fazer parte do nosso time!\nCom isso, queremos que você esteja conosco em [ANO]! Para ajudar você, consegui uma condição de 15% de desconto!\nSegue seu plano com 15% de desconto:\nCurso: 12x de [BOLSA_PV_CURSO].\nMaterial: 12x de [BOLSA_PV_MAT].`
+        }
+      ],
+      objections: [
+        {
+          id: 'obj-1',
+          tag: 'PREÇO / CONCORRENTE',
+          question: '“Achei o valor puxado / está mais caro que outro colégio ou cursinho.”',
+          answer: `Entendo perfeitamente, [ALUNO]. Quando comparamos o investimento, vale olhar o que já está incluso sem custos extras: são **36 turnos semanais** no Pré-Vestibular, **Sábado Smart** com simulados corrigidos, aulas **MAT+**, análise individual **EMAP (TRI+)**, projeto de redação dedicado e material escrito pelos próprios professores autores.\n\nVenha fazer uma visita sem compromisso na **Rua Jerônimo Coelho, 364** para conhecer os livros e o acompanhamento de perto antes de decidir!`
+        },
+        {
+          id: 'obj-2',
+          tag: '3º ANO FORA + CURSINHO',
+          question: '“Vou continuar na minha escola atual no 3º ano e fazer cursinho à noite.”',
+          answer: `Essa é uma dúvida muito comum! Fazer escola de manhã e cursinho à noite costuma gerar conteúdos duplicados, deslocamento extra e pouco tempo para estudo individual.\n\nNo **Terceirão Fleming**, você tem **exatamente o mesmo material e cronograma do Pré-Vestibular** em um único lugar (7h30 às 13h05), sem contraturno obrigatório, com monitorias direcionadas e investimento de Ensino Médio (12x [EM3_CURSO] + material). Vale muito a pena comparar!`
+        },
+        {
+          id: 'obj-3',
+          tag: 'OUTROS CURSOS ALÉM DE MEDICINA',
+          question: '“Meu filho(a) não quer Medicina, o Fleming serve para outros cursos?”',
+          answer: `Com certeza! Embora o Fleming seja referência em aprovações de Medicina — que exige a nota de corte mais alta do país — nossa metodologia prepara para **qualquer curso concorrido** no ENEM, UFSC, UDESC e principais universidades.\n\nComo o acompanhamento é individualizado por boletins e plano de estudos, direcionamos o foco exatamente para os pesos da carreira que ele(a) escolher!`
+        },
+        {
+          id: 'obj-4',
+          tag: 'EDUCAÇÃO FÍSICA / DISPENSA',
+          question: '“Como funciona a Educação Física na 1ª e 2ª série? Dá para dispensar?”',
+          answer: `Na 1ª e 2ª série, a Educação Física acontece a cada **15 dias** no período da tarde (2 aulas) na **AABB de Coqueiros**.\n\nCaso o aluno seja **atleta federado** ou já pratique alguma atividade física regularmente com **acompanhamento de um profissional habilitado**, é possível solicitar a dispensa apresentando a comprovação na Secretaria!`
+        }
+      ],
+      checklist: [
+        'Primeiro contato realizado',
+        'Necessidades e objetivos identificados',
+        'Série / Curso e disponibilidade registrados',
+        'Flip-Book / Material enviado',
+        'Metodologia, horários e diferenciais apresentados',
+        'Visita presencial oferecida / agendada',
+        'Valores e regra de pagamento apresentados',
+        'Dúvidas e objeções trabalhadas',
+        'Retorno do interessado acompanhado',
+        'Documentos recebidos e matrícula concluída',
+        'Orientações pós-matrícula e contato da Secretaria enviados'
+      ]
+    };
+
+    const artCatalog = {
+      arte1: {
+        title: 'Arte 1 • O que o Fleming entrega de verdade? (Simulados, Espaço, Excelência & Redação)',
+        filename: 'Fleming-Entrega-Parte1.png',
+        caption: `Olha só alguns dos pilares que fazem diferença na rotina dos nossos alunos do Ensino Médio:\n✅ Simulados estratégicos desde o 1º ano\n✅ Ambientes que inspiram foco e crescimento\n✅ Excelência acadêmica com desenvolvimento humano\n✅ Projeto de Redação exclusivo para todas as bancas!`
+      },
+      arte2: {
+        title: 'Arte 2 • O que o Fleming entrega de verdade? (Planos Individuais, Carreira & Professores)',
+        filename: 'Fleming-Entrega-Parte2.png',
+        caption: `Aqui cada estudante é acompanhado de perto:\n📌 Planos de estudo e boletins personalizados\n📌 Projeto de vida voltado para a carreira\n📌 Professores de excelência com experiência e vínculo real com os alunos!`
+      },
+      arte3: {
+        title: 'Arte 3 • Do Ensino Médio ao Topo — Uma Formação Completa (Bixo Medicina UFCSPA)',
+        filename: 'Fleming-Formacao-Completa.png',
+        caption: `Do Ensino Médio ao Topo! 🚀\nNo Colégio Fleming, o estudante cresce por inteiro — com foco, propósito e acolhimento para conquistar grandes aprovações!`
+      }
+    };
+
+    // =========================================================================
+    // NAVEGAÇÃO, GAVETA E CONFIGURAÇÕES DINÂMICAS
+    // =========================================================================
+    function switchTab(tabId) {
+      clearGlobalSearch(true);
+      document.querySelectorAll('.tab-view').forEach(sec => sec.classList.add('hidden'));
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+      const targetView = document.getElementById(`view-${tabId}`);
+      const targetBtn = document.getElementById(`tab-${tabId}`);
+      if (targetView) targetView.classList.remove('hidden');
+      if (targetBtn) targetBtn.classList.add('active');
+    }
+
+    function updateDynamicFields() {
+      state.consultantName = document.getElementById('consultant-name').value;
+      state.leadName = document.getElementById('lead-name').value;
+      try {
+        localStorage.setItem('fleming_consultant_name', state.consultantName);
+      } catch (e) {}
+      renderAllSections();
+      updateSimulator();
+      const q = document.getElementById('global-search-input').value.trim();
+      if (q) handleGlobalSearch(q);
+    }
+
+    function copyQuickLink(type, btnEl) {
+      const map = {
+        copilot: { text: siteConfig.copilotUrl, label: 'Link do Copiloto CRM copiado!' },
+        flipbook: { text: siteConfig.flipbookUrl, label: 'Link do Flip-Book copiado!' },
+        address: { text: `Colégio Fleming Florianópolis: ${siteConfig.address}`, label: 'Endereço copiado!' },
+        secretary: { text: `Secretaria Colégio Fleming Floripa: ${siteConfig.secretaryPhone}`, label: 'Telefone da Secretaria copiado!' },
+        docs: {
+          text: `Documentos necessários para matrícula no Colégio Fleming Florianópolis:\n\n📌 Envio imediato:\n• Foto do documento do ALUNO e do RESPONSÁVEL\n• Comprovante de residência\n• E-mail e celular do aluno e do responsável\n• Atestado de Matrícula da escola atual\n\n📄 Documentos da escola atual (podem ser enviados depois):\n• Declaração de Transferência\n• Histórico Escolar\n• Carta de Adimplência`,
+          label: 'Lista de documentos copiada!'
+        }
+      };
+      const item = map[type];
+      if (item) copyTextToClipboard(item.text, item.label, btnEl);
+    }
+
+    function syncConfigToUI() {
+      const p = siteConfig.prices;
+      document.querySelectorAll('.dynamic-year-text').forEach(el => {
+        el.textContent = siteConfig.year;
+      });
+      const elPvC = document.getElementById('tbl-pv-curso');
+      const elPvM = document.getElementById('tbl-pv-mat');
+      const elEm3C = document.getElementById('tbl-em3-curso');
+      const elEm3M = document.getElementById('tbl-em3-mat');
+      const elEm12C = document.getElementById('tbl-em12-curso');
+      const elEm12M = document.getElementById('tbl-em12-mat');
+      if (elPvC) elPvC.textContent = formatBRL(p.pvCurso);
+      if (elPvM) elPvM.textContent = formatBRL(p.pvMat);
+      if (elEm3C) elEm3C.textContent = formatBRL(p.em3Curso);
+      if (elEm3M) elEm3M.textContent = formatBRL(p.em3Mat);
+      if (elEm12C) elEm12C.textContent = formatBRL(p.em12Curso);
+      if (elEm12M) elEm12M.textContent = formatBRL(p.em12Mat);
+
+      const linkFlip = document.getElementById('link-flipbook-open');
+      if (linkFlip) linkFlip.href = siteConfig.flipbookUrl;
+
+      const linkCopilotHeader = document.getElementById('btn-copilot-header');
+      if (linkCopilotHeader) linkCopilotHeader.href = siteConfig.copilotUrl;
+
+      const linkCopilotCard = document.getElementById('link-copilot-card');
+      if (linkCopilotCard) linkCopilotCard.href = siteConfig.copilotUrl;
+
+      const secLabel = document.getElementById('btn-secretary-label');
+      if (secLabel) secLabel.textContent = `Secretaria: ${siteConfig.secretaryPhone}`;
+    }
+
+    // =========================================================================
+    // RENDERIZAÇÃO DOS CARDS DE SCRIPTS, OBJEÇÕES E CHECKLIST
+    // =========================================================================
+    function toggleScriptMode(stepId, mode) {
+      state.scriptModes[stepId] = mode;
+      renderAllSections();
+      const q = document.getElementById('global-search-input').value.trim();
+      if (q) handleGlobalSearch(q);
+    }
+
+    function copyStepScript(stepId, btnEl) {
+      const all = [...playbookData.preVestibular, ...playbookData.ensinoMedio, ...playbookData.concurso];
+      const step = all.find(s => s.id === stepId);
+      if (!step) return;
+      const mode = state.scriptModes[stepId] || 'optimized';
+      const text = formatScript(mode === 'original' ? step.original : step.optimized);
+      copyTextToClipboard(text, 'Mensagem copiada!', btnEl);
+    }
+
+    function renderStepCard(step) {
+      const mode = state.scriptModes[step.id] || 'optimized';
+      const displayText = formatScript(mode === 'original' ? step.original : step.optimized);
+      const formattedHtml = escapeHtml(displayText).replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+
+      return `
+        <article class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-sm flex flex-col justify-between gap-2.5">
+          <div class="space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-1.5">
+              <span class="px-2 py-0.5 rounded bg-emerald-50 text-[#1F5E33] text-[10px] font-extrabold tracking-wide">${escapeHtml(step.badge)}</span>
+              <div class="inline-flex rounded-lg bg-slate-100 p-0.5 text-[10px] font-bold">
+                <button onclick="toggleScriptMode('${step.id}', 'optimized')" class="px-2 py-0.5 rounded-md transition ${mode === 'optimized' ? 'bg-white text-[#1F5E33] shadow-sm' : 'text-slate-500 hover:text-slate-800'}">Otimizada</button>
+                <button onclick="toggleScriptMode('${step.id}', 'original')" class="px-2 py-0.5 rounded-md transition ${mode === 'original' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500 hover:text-slate-800'}">Original</button>
+              </div>
+            </div>
+
+            <div>
+              <h3 class="font-display font-bold text-sm text-slate-900">${escapeHtml(step.title)}</h3>
+              <p class="text-[11px] text-slate-500">${escapeHtml(step.objective)}</p>
+            </div>
+
+            ${step.attachmentHint ? `
+              <div class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-purple-50 border border-purple-200 text-[#7C3AED] text-[10px] font-bold">
+                <i data-lucide="image" class="w-3 h-3"></i>
+                <span>${escapeHtml(step.attachmentHint)}</span>
+              </div>
+            ` : ''}
+
+            <div class="script-box text-xs bg-slate-50 border border-slate-200/90 rounded-lg p-3 text-slate-800 leading-relaxed">${formattedHtml}</div>
+          </div>
+
+          <div class="pt-1.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+            <span class="text-[10px] text-slate-500 flex-1 min-w-[160px]">
+              <strong class="text-slate-700">Próximo passo:</strong> ${escapeHtml(step.nextStep)}
+            </span>
+            <button onclick="copyStepScript('${step.id}', this)" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-bold bg-[#1F5E33] hover:bg-[#164525] text-white shadow-sm transition shrink-0">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+              <span>Copiar Mensagem</span>
+            </button>
+          </div>
+        </article>
+      `;
+    }
+
+    function copyObjectionScript(objId, btnEl) {
+      const obj = playbookData.objections.find(o => o.id === objId);
+      if (!obj) return;
+      copyTextToClipboard(formatScript(obj.answer), 'Resposta copiada!', btnEl);
+    }
+
+    function renderObjectionCard(obj) {
+      const displayText = formatScript(obj.answer);
+      const formattedHtml = escapeHtml(displayText).replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+
+      return `
+        <article class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-sm flex flex-col justify-between gap-2.5">
+          <div class="space-y-1.5">
+            <span class="px-2 py-0.5 rounded bg-amber-50 text-amber-800 text-[10px] font-extrabold">${escapeHtml(obj.tag)}</span>
+            <h4 class="font-display font-bold text-xs sm:text-sm text-slate-900">${escapeHtml(obj.question)}</h4>
+            <div class="script-box text-xs bg-slate-50 border border-slate-200/90 rounded-lg p-3 text-slate-800 leading-relaxed">${formattedHtml}</div>
+          </div>
+          <div class="flex justify-end pt-1">
+            <button onclick="copyObjectionScript('${obj.id}', this)" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-bold bg-[#1F5E33] hover:bg-[#164525] text-white transition">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+              <span>Copiar Resposta</span>
+            </button>
+          </div>
+        </article>
+      `;
+    }
+
+    function toggleChecklistItem(idx) {
+      state.checklist[idx] = !state.checklist[idx];
+      try {
+        localStorage.setItem('fleming_lead_checklist', JSON.stringify(state.checklist));
+      } catch (e) {}
+      renderChecklist();
+    }
+
+    function resetChecklist() {
+      state.checklist = {};
+      try {
+        localStorage.setItem('fleming_lead_checklist', '{}');
+      } catch (e) {}
+      renderChecklist();
+    }
+
+    function copyChecklistStatus(btnEl) {
+      const lead = state.leadName.trim() || 'Lead sem nome';
+      const consultant = state.consultantName.trim() || 'Consultor';
+      const lines = playbookData.checklist.map((item, idx) => `${state.checklist[idx] ? '✅' : '⬜'} ${item}`);
+      const report = `📋 *PASSAGEM DE BASTÃO • FLEMING ${siteConfig.year}*\nAluno/Família: ${lead}\nResponsável: ${consultant}\n\n${lines.join('\n')}`;
+      copyTextToClipboard(report, 'Status do checklist copiado!', btnEl);
+    }
+
+    function renderChecklist() {
+      const container = document.getElementById('container-checklist');
+      if (!container) return;
+      const total = playbookData.checklist.length;
+      let done = 0;
+      container.innerHTML = playbookData.checklist.map((label, idx) => {
+        const checked = !!state.checklist[idx];
+        if (checked) done++;
+        return `
+          <label class="flex items-center gap-2 p-1.5 rounded-lg hover:bg-slate-50 cursor-pointer text-xs select-none">
+            <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleChecklistItem(${idx})" class="rounded border-slate-300 text-[#1F5E33] focus:ring-[#1F5E33]" />
+            <span class="${checked ? 'line-through text-slate-400' : 'text-slate-700 font-medium'}">${escapeHtml(label)}</span>
+          </label>
+        `;
+      }).join('');
+
+      const pct = Math.round((done / total) * 100);
+      const txtEl = document.getElementById('checklist-progress-text');
+      const barEl = document.getElementById('checklist-progress-bar');
+      if (txtEl) txtEl.textContent = `${done}/${total} concluídos (${pct}%)`;
+      if (barEl) barEl.style.width = `${pct}%`;
+    }
+
+    // =========================================================================
+    // BUSCA GLOBAL INSTANTÂNEA
+    // =========================================================================
+    function triggerQuickSearch(term) {
+      const input = document.getElementById('global-search-input');
+      input.value = term;
+      handleGlobalSearch(term);
+    }
+
+    function clearGlobalSearch(keepTab) {
+      const input = document.getElementById('global-search-input');
+      const clearBtn = document.getElementById('clear-search-btn');
+      const sec = document.getElementById('search-results-section');
+      if (input) input.value = '';
+      if (clearBtn) clearBtn.classList.add('hidden');
+      if (sec) sec.classList.add('hidden');
+      if (!keepTab) {
+        const activeBtn = document.querySelector('.tab-btn.active');
+        const tabId = activeBtn ? activeBtn.id.replace('tab-', '') : 'visao-geral';
+        const targetView = document.getElementById(`view-${tabId}`);
+        if (targetView) targetView.classList.remove('hidden');
+      }
+    }
+
+    function handleGlobalSearch(rawQuery) {
+      const query = String(rawQuery || '').trim();
+      const clearBtn = document.getElementById('clear-search-btn');
+      const searchSec = document.getElementById('search-results-section');
+
+      if (!query) {
+        clearGlobalSearch(false);
+        return;
+      }
+
+      if (clearBtn) clearBtn.classList.remove('hidden');
+      document.querySelectorAll('.tab-view').forEach(v => v.classList.add('hidden'));
+      searchSec.classList.remove('hidden');
+      document.getElementById('search-query-label').textContent = query;
+
+      const tokens = normalizeText(query).split(/\s+/).filter(Boolean);
+      const p = siteConfig.prices;
+
+      const instantFacts = [
+        {
+          keywords: 'valor valores preco mensalidade investimento curso material 2650 1840 1750 tabela',
+          title: `Tabela de Investimento ${siteConfig.year} (12 Parcelas)`,
+          text: `• Pré-Vestibular: Curso 12x ${formatBRL(p.pvCurso)} | Material 12x ${formatBRL(p.pvMat)}\n• 3ª Série (Terceirão): Curso 12x ${formatBRL(p.em3Curso)} | Material 12x ${formatBRL(p.em3Mat)}\n• 1ª e 2ª Série EM: Curso 12x ${formatBRL(p.em12Curso)} | Material 12x ${formatBRL(p.em12Mat)}`
+        },
+        {
+          keywords: 'horario horarios turno aabb coqueiros educacao fisica dispensa atleta contraturno tarde',
+          title: 'Horários de Aula & Educação Física (AABB Coqueiros)',
+          text: `• 1ª e 2ª Série: 7h30 às 12h20 (Seg a Sex) + 2 aulas de Ed. Física a cada 15 dias à tarde na AABB Coqueiros (dispensa p/ atleta federado ou acompanhado) + 1 eletiva/semestre.\n• 3ª Série (Terceirão): 7h30 às 13h05 (Seg a Sex), sem aulas obrigatórias à tarde.\n• Pré-Vestibular: 36 turnos (7h30 às 12h20 + tardes de Ter, Qua e Qui).`
+        },
+        {
+          keywords: 'eletiva eletivas itinerario formativo novo ensino medio semestre',
+          title: 'Disciplina Eletiva (1ª e 2ª Série)',
+          text: `Na 1ª e 2ª série, o aluno escolhe 1 disciplina eletiva por semestre entre 3 ou 4 opções de áreas do conhecimento diferentes dentro do Itinerário Formativo do Novo Ensino Médio.`
+        },
+        {
+          keywords: 'documento documentos matricula transferencia historico adimplencia atestado',
+          title: 'Documentos Necessários para Matrícula',
+          text: `Envio imediato: Foto do documento do ALUNO e RESPONSÁVEL, Comprovante de residência, E-mail e celular de ambos, Atestado de Matrícula atual.\nPodem ser enviados depois: Declaração de Transferência, Histórico Escolar e Carta de Adimplência.`
+        },
+        {
+          keywords: 'dezembro janeiro antecipacao 30% parcela pagamento',
+          title: `Regra de Pagamento (${siteConfig.year})`,
+          text: `• A partir de Dezembro: 1º pagamento fica direto para Janeiro.\n• Antes de Dezembro: Antecipação de 30% sobre a mensalidade integral do curso, descontada na parcela de Janeiro (mesmo se houver descontos negociados).`
+        },
+        {
+          keywords: 'emap tri sabado smart mat+ simulado redacao monitoria',
+          title: 'Diferenciais Pedagógicos (Sábado Smart, MAT+, EMAP e Monitorias)',
+          text: `• Sábado Smart: Simulados semanais corrigidos aos sábados.\n• MAT+: Matemática aplicada ao ENEM.\n• EMAP: Método patenteado de análise de dados do ENEM e TRI+.\n• Monitorias no contraturno: Matemática, Química, Física e Redação.`
+        }
+      ];
+
+      const matchedFacts = instantFacts.filter(f => {
+        const hay = normalizeText(`${f.title} ${f.keywords} ${f.text}`);
+        return tokens.every(t => hay.includes(t));
+      });
+
+      const allSteps = [...playbookData.preVestibular, ...playbookData.ensinoMedio, ...playbookData.concurso];
+      const matchedSteps = allSteps.filter(s => {
+        const hay = normalizeText(`${s.badge} ${s.title} ${s.objective} ${formatScript(s.optimized)} ${formatScript(s.original)}`);
+        return tokens.every(t => hay.includes(t));
+      });
+
+      const matchedObjs = playbookData.objections.filter(o => {
+        const hay = normalizeText(`${o.tag} ${o.question} ${formatScript(o.answer)}`);
+        return tokens.every(t => hay.includes(t));
+      });
+
+      const totalCount = matchedFacts.length + matchedSteps.length + matchedObjs.length;
+      document.getElementById('search-count-badge').textContent = `${totalCount} encontrado(s)`;
+
+      const instantBox = document.getElementById('search-instant-answers');
+      instantBox.innerHTML = matchedFacts.map((f, idx) => `
+        <div class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-3.5 space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#1F5E33]">Resposta Direta</span>
+            <button onclick="copyTextToClipboard(decodeURIComponent('${encodeURIComponent(f.text)}'), 'Informação copiada!', this)" class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-white border border-emerald-300 text-[#1F5E33] text-[10px] font-bold hover:bg-emerald-100">
+              <i data-lucide="copy" class="w-3 h-3"></i>
+              <span>Copiar</span>
+            </button>
+          </div>
+          <h4 class="font-display font-bold text-xs sm:text-sm text-slate-900">${escapeHtml(f.title)}</h4>
+          <p class="script-box text-xs text-slate-700 leading-relaxed">${escapeHtml(f.text)}</p>
+        </div>
+      `).join('');
+
+      const resultsBox = document.getElementById('search-results-container');
+      if (totalCount === 0) {
+        resultsBox.innerHTML = `
+          <div class="lg:col-span-2 bg-white rounded-xl border border-slate-200 p-6 text-center space-y-2">
+            <p class="text-xs font-bold text-slate-700">Nenhum script exato encontrado para "${escapeHtml(query)}".</p>
+            <p class="text-xs text-slate-500">Experimente termos como <strong>valores</strong>, <strong>AABB</strong>, <strong>eletiva</strong>, <strong>documentos</strong>, <strong>30%</strong> ou clique em <strong>Perguntar à IA</strong> no topo!</p>
+          </div>
+        `;
+      } else {
+        resultsBox.innerHTML = [
+          ...matchedSteps.map(s => renderStepCard(s)),
+          ...matchedObjs.map(o => renderObjectionCard(o))
+        ].join('');
+      }
+      lucide.createIcons();
+    }
+
+    // =========================================================================
+    // SIMULADOR COMERCIAL
+    // =========================================================================
+    function syncDiscountFromInput(val) {
+      let num = parseFloat(val);
+      if (isNaN(num)) num = 0;
+      num = Math.max(0, Math.min(100, num));
+      state.simDiscount = num;
+      const rangeEl = document.getElementById('sim-discount-range');
+      if (rangeEl) rangeEl.value = Math.round(num);
+      updateSimulator();
+    }
+
+    function syncDiscountFromRange(val) {
+      const num = Math.max(0, Math.min(100, parseFloat(val) || 0));
+      state.simDiscount = num;
+      const inputEl = document.getElementById('sim-discount-input');
+      if (inputEl) inputEl.value = num;
+      updateSimulator();
+    }
+
+    function setSimDiscount(pct) {
+      state.simDiscount = pct;
+      const inputEl = document.getElementById('sim-discount-input');
+      const rangeEl = document.getElementById('sim-discount-range');
+      if (inputEl) inputEl.value = pct;
+      if (rangeEl) rangeEl.value = pct;
+      updateSimulator();
+    }
+
+    let currentSimulatorText = '';
+
+    function updateSimulator() {
+      const segEl = document.getElementById('sim-segment');
+      const timEl = document.getElementById('sim-timing');
+      if (!segEl || !timEl) return;
+
+      const segment = segEl.value;
+      const timing = timEl.value;
+      const disc = state.simDiscount;
+      const p = siteConfig.prices;
+
+      const segmentMap = {
+        pv: { label: 'Pré-Vestibular (Fleming Medicina)', curso: p.pvCurso, mat: p.pvMat },
+        em3: { label: '3ª Série do Ensino Médio (Terceirão)', curso: p.em3Curso, mat: p.em3Mat },
+        em12: { label: '1ª / 2ª Série do Ensino Médio', curso: p.em12Curso, mat: p.em12Mat }
+      };
+
+      const selected = segmentMap[segment] || segmentMap.pv;
+      const cursoComDesconto = selected.curso * (1 - disc / 100);
+      const totalMensal = cursoComDesconto + selected.mat;
+      const antecipacao30 = selected.curso * 0.3;
+      const saldoJaneiroCurso = Math.max(0, cursoComDesconto - antecipacao30);
+
+      const summaryBox = document.getElementById('sim-summary-cards');
+      if (summaryBox) {
+        summaryBox.innerHTML = `
+          <div class="p-2.5 rounded-lg bg-emerald-50 border border-emerald-200">
+            <span class="text-[10px] font-bold text-[#1F5E33] block">Curso (${disc}% desc.)</span>
+            <strong class="text-sm font-extrabold text-slate-900">12x ${formatBRL(cursoComDesconto)}</strong>
+          </div>
+          <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
+            <span class="text-[10px] font-bold text-slate-500 block">Material Didático</span>
+            <strong class="text-sm font-extrabold text-slate-900">12x ${formatBRL(selected.mat)}</strong>
+          </div>
+          <div class="p-2.5 rounded-lg bg-sky-50 border border-sky-200 col-span-2 sm:col-span-1">
+            <span class="text-[10px] font-bold text-sky-800 block">Total Mensal</span>
+            <strong class="text-sm font-extrabold text-sky-950">12x ${formatBRL(totalMensal)}</strong>
+          </div>
+        `;
+      }
+
+      const lead = state.leadName.trim() || '[ALUNO]';
+      const discountLine = disc > 0 ? ` (com ${disc}% de bolsa sobre o curso integral de ${formatBRL(selected.curso)})` : '';
+      const paymentRuleText = timing === 'from_dec'
+        ? `📅 *Condição de Pagamento:* 1ª parcela direto para *Janeiro/${siteConfig.year}* (12 parcelas).`
+        : `📅 *Condição Pré-Dezembro:* Antecipação de 30% sobre a mensalidade integral do curso (*${formatBRL(antecipacao30)}*) no ato da matrícula, valor integralmente descontado na parcela do curso em Janeiro (saldo do curso em Janeiro: *${formatBRL(saldoJaneiroCurso)}* + material).`;
+
+      currentSimulatorText = `Olá, ${lead}! Segue a proposta personalizada para o *${selected.label} — Ciclo ${siteConfig.year}* no Colégio Fleming Florianópolis:\n\n• *Curso:* 12x de ${formatBRL(cursoComDesconto)}${discountLine}\n• *Material Didático:* 12x de ${formatBRL(selected.mat)}\n• *Investimento Mensal Total:* 12x de ${formatBRL(totalMensal)}\n\n${paymentRuleText}\n\nQualquer dúvida estou à disposição para garantirmos sua vaga!`;
+
+      const previewBox = document.getElementById('sim-whatsapp-preview');
+      if (previewBox) {
+        previewBox.innerHTML = escapeHtml(currentSimulatorText).replace(/\*(.*?)\*/g, '<strong>$1</strong>');
+      }
+    }
+
+    function copySimulatorMessage(btnEl) {
+      copyTextToClipboard(currentSimulatorText, 'Proposta copiada!', btnEl);
+    }
+
+    // =========================================================================
+    // MODAL DE ARTES OFICIAIS & DOWNLOAD PNG
+    // =========================================================================
+    function copyArtCaption(artKey, btnEl) {
+      const art = artCatalog[artKey];
+      if (art) copyTextToClipboard(art.caption, 'Legenda da arte copiada!', btnEl);
+    }
+
+    function openMediaPreview(artKey) {
+      const art = artCatalog[artKey];
+      if (!art) return;
+      document.getElementById('media-modal-title').textContent = art.title;
+
+      const previews = {
+        arte1: `
+          <div class="w-72 rounded-2xl bg-[#F43F3F] p-5 text-white space-y-3 shadow-lg">
+            <p class="font-display font-black text-xl leading-tight">O QUE O FLEMING ENTREGA DE VERDADE? *</p>
+            <div class="space-y-2 text-xs font-bold">
+              <div class="bg-[#10B981] p-2.5 rounded-xl">SIMULADOS ESTRATÉGICOS DESDE O 1º ANO + ROTINA DE ALTO DESEMPENHO</div>
+              <div class="bg-[#2563EB] p-2.5 rounded-xl">ESPAÇO DE CRESCIMENTO — Ambientes que inspiram e motivam</div>
+              <div class="bg-[#7C3AED] p-2.5 rounded-xl">EXCELÊNCIA ACADÊMICA COM DESENVOLVIMENTO HUMANO</div>
+              <div class="bg-white text-slate-900 p-2.5 rounded-xl">PROJETO DE REDAÇÃO — Central tecnológica e metodologia exclusiva</div>
+            </div>
+            <p class="text-center font-display font-black text-base pt-1">fleming*</p>
+          </div>
+        `,
+        arte2: `
+          <div class="w-72 rounded-2xl bg-[#8B3DFF] p-5 text-white space-y-3 shadow-lg">
+            <p class="font-display font-black text-xl leading-tight">O QUE O FLEMING ENTREGA DE VERDADE? *</p>
+            <div class="space-y-2.5 text-xs font-bold">
+              <div class="bg-white text-slate-900 p-3 rounded-xl">ACOMPANHAMENTO INDIVIDUALIZADO — Planos de estudo + boletins personalizados</div>
+              <div class="bg-[#25B7F3] p-3 rounded-xl">PROJETO DE VIDA VOLTADO PARA A CARREIRA — Planejamento com propósito</div>
+              <div class="bg-[#F43F3F] p-3 rounded-xl">PROFESSORES DE EXCELÊNCIA — Experiência e vínculo com os alunos</div>
+            </div>
+            <p class="text-center font-display font-black text-base pt-1">fleming*</p>
+          </div>
+        `,
+        arte3: `
+          <div class="w-72 rounded-2xl bg-[#25B7F3] p-5 text-white space-y-3 shadow-lg text-center">
+            <span class="inline-block px-3 py-1 rounded-lg bg-[#F97316] text-xs font-black uppercase">Do Ensino Médio ao <span class="text-amber-200">TOPO</span></span>
+            <p class="font-display font-black text-lg leading-tight">UMA FORMAÇÃO <span class="block text-2xl text-[#1D4ED8]">COMPLETA</span> PARA GRANDES CONQUISTAS</p>
+            <div class="bg-[#7C3AED] p-3.5 rounded-xl text-left text-xs font-semibold leading-relaxed">
+              No Colégio Fleming, seu filho cresce por inteiro — com foco, propósito e acolhimento.
+            </div>
+            <div class="px-3 py-1.5 rounded-lg bg-[#7C3AED] text-[11px] font-extrabold">
+              Lívia Salaberry Massarani • BIXO MEDICINA UFCSPA
+            </div>
+          </div>
+        `
+      };
+
+      document.getElementById('media-modal-body').innerHTML = previews[artKey] || '';
+      document.getElementById('media-modal-caption-btn').onclick = function () {
+        copyArtCaption(artKey, this);
+      };
+      document.getElementById('media-modal-download-btn').onclick = function () {
+        downloadOfficialArt(artKey);
+      };
+
+      const modal = document.getElementById('media-preview-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      lucide.createIcons();
+    }
+
+    function closeMediaPreview() {
+      const modal = document.getElementById('media-preview-modal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function downloadOfficialArt(artKey) {
+      const art = artCatalog[artKey];
+      if (!art) return;
+
+      const canvas = document.createElement('canvas');
+      canvas.width = 1080;
+      canvas.height = 1920;
+      const ctx = canvas.getContext('2d');
+
+      const configs = {
+        arte1: {
+          bg: '#F43F3F',
+          header: ['O QUE O', 'FLEMING', 'ENTREGA DE', 'VERDADE?'],
+          cards: [
+            { bg: '#10B981', fg: '#FFFFFF', title: 'SIMULADOS ESTRATÉGICOS DESDE O 1º ANO', sub: 'Preparação contínua com análise real' },
+            { bg: '#2563EB', fg: '#FFFFFF', title: 'ESPAÇO DE CRESCIMENTO', sub: 'Ambientes que inspiram e motivam' },
+            { bg: '#7C3AED', fg: '#FFFFFF', title: 'EXCELÊNCIA ACADÊMICA + HUMANO', sub: 'Um equilíbrio que transforma trajetórias' },
+            { bg: '#FFFFFF', fg: '#0F172A', title: 'PROJETO DE REDAÇÃO EXCLUSIVO', sub: 'Central tecnológica para todas as bancas' }
+          ]
+        },
+        arte2: {
+          bg: '#8B3DFF',
+          header: ['O QUE O', 'FLEMING', 'ENTREGA DE', 'VERDADE?'],
+          cards: [
+            { bg: '#FFFFFF', fg: '#0F172A', title: 'ACOMPANHAMENTO INDIVIDUALIZADO', sub: 'Planos de estudo + boletins personalizados' },
+            { bg: '#25B7F3', fg: '#FFFFFF', title: 'PROJETO DE VIDA PARA A CARREIRA', sub: 'Planejamento com propósito' },
+            { bg: '#F43F3F', fg: '#FFFFFF', title: 'PROFESSORES DE EXCELÊNCIA', sub: 'Experiência e vínculo com os alunos' }
+          ]
+        },
+        arte3: {
+          bg: '#25B7F3',
+          header: ['DO ENSINO MÉDIO', 'AO TOPO:', 'UMA FORMAÇÃO', 'COMPLETA'],
+          cards: [
+            { bg: '#F97316', fg: '#FFFFFF', title: 'PARA GRANDES CONQUISTAS', sub: 'Preparação estratégica para ENEM e Vestibulares' },
+            { bg: '#7C3AED', fg: '#FFFFFF', title: 'FOCO, PROPÓSITO E ACOLHIMENTO', sub: 'No Colégio Fleming, seu filho cresce por inteiro' },
+            { bg: '#1F5E33', fg: '#FFFFFF', title: 'LÍVIA SALABERRY MASSARANI', sub: 'BIXO MEDICINA UFCSPA • Colégio Fleming' }
+          ]
+        }
+      };
+
+      const c = configs[artKey] || configs.arte1;
+      ctx.fillStyle = c.bg;
+      ctx.fillRect(0, 0, 1080, 1920);
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '900 84px sans-serif';
+      c.header.forEach((line, i) => {
+        ctx.fillText(line, 90, 210 + i * 96);
+      });
+
+      let y = 660;
+      c.cards.forEach(card => {
+        ctx.fillStyle = card.bg;
+        ctx.beginPath();
+        ctx.roundRect(90, y, 900, 220, 32);
+        ctx.fill();
+
+        ctx.fillStyle = card.fg;
+        ctx.font = '800 36px sans-serif';
+        ctx.fillText(card.title, 135, y + 95);
+        ctx.font = '500 30px sans-serif';
+        ctx.fillText(card.sub, 135, y + 155);
+        y += 260;
+      });
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '900 64px sans-serif';
+      ctx.fillText('fleming*', 420, 1810);
+
+      const link = document.createElement('a');
+      link.download = art.filename;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+      showToast(`Baixando ${art.filename}...`);
+    }
+
+    // =========================================================================
+    // MODAL DE EDIÇÃO PERMANENTE & EXPORTAÇÃO HTML
+    // =========================================================================
+    function openConfigModal() {
+      const p = siteConfig.prices;
+      document.getElementById('cfg-year').value = siteConfig.year;
+      document.getElementById('cfg-secretary').value = siteConfig.secretaryPhone;
+      document.getElementById('cfg-flipbook').value = siteConfig.flipbookUrl;
+      document.getElementById('cfg-copilot').value = siteConfig.copilotUrl;
+      document.getElementById('cfg-pv-curso').value = p.pvCurso;
+      document.getElementById('cfg-pv-mat').value = p.pvMat;
+      document.getElementById('cfg-em3-curso').value = p.em3Curso;
+      document.getElementById('cfg-em3-mat').value = p.em3Mat;
+      document.getElementById('cfg-em12-curso').value = p.em12Curso;
+      document.getElementById('cfg-em12-mat').value = p.em12Mat;
+
+      const modal = document.getElementById('config-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      lucide.createIcons();
+    }
+
+    function closeConfigModal() {
+      const modal = document.getElementById('config-modal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function resetSiteConfig() {
+      siteConfig = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
+      try {
+        localStorage.removeItem('fleming_playbook_config_v1');
+      } catch (e) {}
+      syncConfigToUI();
+      renderAllSections();
+      updateSimulator();
+      closeConfigModal();
+      showToast('Configurações restauradas para o padrão!');
+    }
+
+    function saveSiteConfig(downloadHtml) {
+      siteConfig.year = document.getElementById('cfg-year').value.trim() || '2027';
+      siteConfig.secretaryPhone = document.getElementById('cfg-secretary').value.trim() || '(48) 3224-1380';
+      siteConfig.flipbookUrl = document.getElementById('cfg-flipbook').value.trim() || DEFAULT_CONFIG.flipbookUrl;
+      siteConfig.copilotUrl = document.getElementById('cfg-copilot').value.trim() || DEFAULT_CONFIG.copilotUrl;
+
+      siteConfig.prices.pvCurso = parseFloat(document.getElementById('cfg-pv-curso').value) || DEFAULT_CONFIG.prices.pvCurso;
+      siteConfig.prices.pvMat = parseFloat(document.getElementById('cfg-pv-mat').value) || DEFAULT_CONFIG.prices.pvMat;
+      siteConfig.prices.em3Curso = parseFloat(document.getElementById('cfg-em3-curso').value) || DEFAULT_CONFIG.prices.em3Curso;
+      siteConfig.prices.em3Mat = parseFloat(document.getElementById('cfg-em3-mat').value) || DEFAULT_CONFIG.prices.em3Mat;
+      siteConfig.prices.em12Curso = parseFloat(document.getElementById('cfg-em12-curso').value) || DEFAULT_CONFIG.prices.em12Curso;
+      siteConfig.prices.em12Mat = parseFloat(document.getElementById('cfg-em12-mat').value) || DEFAULT_CONFIG.prices.em12Mat;
+
+      try {
+        localStorage.setItem('fleming_playbook_config_v1', JSON.stringify(siteConfig));
+      } catch (e) {}
+
+      syncConfigToUI();
+      renderAllSections();
+      updateSimulator();
+      closeConfigModal();
+
+      if (downloadHtml) {
+        const fullDoc = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+        const updatedDoc = fullDoc.replace(
+          /const DEFAULT_CONFIG = \{[\s\S]*?\n    \};/,
+          `const DEFAULT_CONFIG = ${JSON.stringify(siteConfig, null, 6)};`
+        );
+        const blob = new Blob([updatedDoc], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `playbook-fleming-${siteConfig.year}.html`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast(`Arquivo playbook-fleming-${siteConfig.year}.html baixado!`);
+      } else {
+        showToast('Alterações salvas neste navegador!');
+      }
+    }
+
+    // =========================================================================
+    // ASSISTENTE IA INTEGRADO (LÊ TODOS OS DADOS ATUAIS DO PLAYBOOK)
+    // =========================================================================
+    let aiChatHistory = [];
+
+    function toggleAiAssistant() {
+      const panel = document.getElementById('ai-assistant-panel');
+      panel.classList.toggle('hidden');
+      if (!panel.classList.contains('hidden')) {
+        document.getElementById('ai-question-input').focus();
+        lucide.createIcons();
+      }
+    }
+
+    function clearAiChat() {
+      aiChatHistory = [];
+      const box = document.getElementById('ai-chat-messages');
+      box.innerHTML = `
+        <div class="bg-white border border-slate-200 rounded-xl p-3 text-slate-700 leading-relaxed shadow-sm">
+          Conversa limpa! Qual dúvida sobre o <strong>Colégio Fleming Florianópolis (${siteConfig.year})</strong> posso responder agora?
+        </div>
+      `;
+    }
+
+    function askAiQuick(question) {
+      document.getElementById('ai-question-input').value = question;
+      submitAiQuestion(new Event('submit'));
+    }
+
+    function buildPlaybookSystemContext() {
+      const p = siteConfig.prices;
+      const consultant = state.consultantName.trim() || '[NOME]';
+      const lead = state.leadName.trim() || '[ALUNO]';
+
+      return `Você é o Assistente Comercial Interno do Colégio Fleming Florianópolis e Fleming Medicina Floripa.
+Responda de forma objetiva, clara e prática para ajudar o colaborador durante o atendimento no WhatsApp ou presencial.
+Quando o colaborador pedir uma mensagem para enviar ao cliente, já entregue o texto pronto para copiar e colar (usando "${consultant}" como nome do atendente e "${lead}" como nome do aluno/família).
+NUNCA invente valores, horários ou regras que não estejam abaixo. Se algo não constar, oriente acionar a Secretaria (${siteConfig.secretaryPhone}).
+
+=== DADOS OFICIAIS ATUALIZADOS (${siteConfig.year}) ===
+• Unidade: Colégio Fleming Florianópolis | Fleming Medicina Floripa
+• Endereço: ${siteConfig.address}
+• Telefone/WhatsApp Secretaria: ${siteConfig.secretaryPhone}
+• Flip-Book Oficial (Metodologia PV e 3º Ano): ${siteConfig.flipbookUrl}
+• Copiloto Comercial CRM (uso diário obrigatório): ${siteConfig.copilotUrl}
+
+=== VALORES (12 PARCELAS) ===
+• 1ª e 2ª Série Ensino Médio: Curso 12x de ${formatBRL(p.em12Curso)} | Material 12x de ${formatBRL(p.em12Mat)} (Total mensal: ${formatBRL(p.em12Curso + p.em12Mat)})
+• 3ª Série Ensino Médio (Terceirão): Curso 12x de ${formatBRL(p.em3Curso)} | Material 12x de ${formatBRL(p.em3Mat)} (Total mensal: ${formatBRL(p.em3Curso + p.em3Mat)})
+• Pré-Vestibular (Fleming Medicina): Curso 12x de ${formatBRL(p.pvCurso)} | Material 12x de ${formatBRL(p.pvMat)} (Total mensal: ${formatBRL(p.pvCurso + p.pvMat)})
+• Plano Especial Pós-Concurso PV (15%): Curso 12x de ${formatBRL(p.bolsaPvCurso)} | Material 12x de ${formatBRL(p.bolsaPvMat)}
+• Regra de Pagamento:
+  - Matrículas realizadas A PARTIR DE DEZEMBRO: o 1º pagamento fica direto para Janeiro.
+  - Matrículas realizadas ANTES DE DEZEMBRO: é cobrada uma antecipação de 30% sobre a mensalidade integral do curso, valor que é descontado na parcela de Janeiro (mesmo se houver descontos negociados).
+
+=== HORÁRIOS, TURNOS & DIFERENCIAIS ===
+• 1ª e 2ª Série EM:
+  - Manhã: 7h30 às 12h20 (segunda a sexta).
+  - Educação Física: 2 aulas no período da tarde a cada 15 dias na AABB de Coqueiros (pode conseguir dispensa caso seja atleta federado ou pratique atividade com acompanhamento de um profissional).
+  - Disciplina Eletiva: Além da Ed. Física, cursa 1 disciplina eletiva por semestre dentro do Itinerário Formativo do Novo Ensino Médio (escolhe entre 3 ou 4 opções de áreas do conhecimento diferentes a cada semestre).
+  - Monitorias/Reforços no contraturno: Matemática, Química, Física e Redação em dias/horários definidos.
+• 3ª Série EM (Terceirão):
+  - Manhã: 7h30 às 13h05 (segunda a sexta), SEM aulas obrigatórias no contraturno.
+  - Monitorias/Reforços no contraturno: Matemática, Química, Física e Redação em dias/horários definidos.
+  - Diferencial estratégico: Utiliza exatamente o mesmo material didático e cronograma do Pré-Vestibular, porém com valor de Ensino Médio (argumento usado especificamente quando um aluno que ainda vai fazer o 3º ano procura o Pré-Vestibular).
+• Pré-Vestibular (Fleming Medicina):
+  - 36 turnos semanais: 6 turnos pela manhã (7h30 às 12h20, seg a sex) + 2 turnos às terças, quartas e quintas à tarde (reforços de Redação, Matemática, Física, Química e Biologia).
+  - Sábado Smart: Simulados periódicos semanais dos conteúdos das últimas duas semanas, corrigidos nas aulas aos sábados (simulados temáticos perto dos vestibulares).
+  - MAT+: Matemática aplicada à prova do ENEM.
+  - EMAP: Método patenteado de análise de dados e conteúdos do ENEM, com foco em análise de prova, TRI+ e coerência pedagógica.
+
+=== CONCURSO DE BOLSAS ===
+• Ensino Médio: Porcentagem definida pela CLASSIFICAÇÃO do aluno no ranking.
+• Pré-Vestibular: Porcentagem definida pelo RESULTADO / DESEMPENHO na prova.
+
+=== DOCUMENTOS PARA MATRÍCULA ===
+• Envio imediato: Foto do documento do ALUNO e do RESPONSÁVEL, Comprovante de residência, E-mail e celular do aluno e responsável, Atestado de Matrícula da escola atual.
+• Podem ser enviados depois: Declaração de Transferência, Histórico Escolar e Carta de Adimplência.
+
+=== ROTEIRO DE VISITA PRESENCIAL (5 MOMENTOS) ===
+1. Acolhimento (5 min): Receber pelo nome, oferecer café/água, validar objetivo.
+2. Diagnóstico (10 min): Investigar escola atual, dificuldades e disponibilidade.
+3. Tour Guiado (15 min): Mostrar salas climatizadas, espaços de estudo individual, estrutura de Redação e convivência.
+4. Material & Metodologia na Mão (10 min): Entregar livros físicos (autores próprios Fleming), boletim individualizado, Sábado Smart, MAT+ e EMAP.
+5. Proposta & Fechamento (10 min): Apresentar valores somente após gerar valor pedagógico e combinar próximo passo.
+• Regra Principal: Nenhum contato deve ficar sem próximo passo definido.`;
+    }
+
+    async function callGeminiWithBackoff(userText) {
+      const apiKey = "";
+      if (apiKey) {
+        try {
+          const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+          const contents = [
+            ...aiChatHistory.slice(-6),
+            { role: 'user', parts: [{ text: userText }] }
+          ];
+          const response = await fetch(apiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents,
+              systemInstruction: { parts: [{ text: buildPlaybookSystemContext() }] }
+            })
+          });
+          if (response.ok) {
+            const result = await response.json();
+            const replyText = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+            if (replyText) return replyText;
+          }
+        } catch (e) {}
+      }
+      return answerWithSmartPlaybookEngine(userText);
+    }
+
+    function answerWithSmartPlaybookEngine(rawQuestion) {
+      const q = normalizeText(rawQuestion);
+      const p = siteConfig.prices;
+      const year = siteConfig.year;
+      const consultant = state.consultantName.trim() || '[NOME]';
+      const lead = state.leadName.trim() || '[ALUNO]';
+
+      // Extrai possível percentual citado na pergunta (ex: "15%", "20 por cento")
+      const pctMatch = q.match(/(\d+(?:[.,]\d+)?)\s*(?:%|por\s*cento)/);
+      const pct = pctMatch ? parseFloat(pctMatch[1].replace(',', '.')) : null;
+
+      // Identifica o segmento citado
+      const isPV = /\b(pv|pre|vestibular|medicina|cursinho)\b/.test(q);
+      const isEM3 = /\b(terceirao|terceiro|3o|3a|3\s*ano|3\s*serie)\b/.test(q);
+      const isEM12 = /\b(1o|1a|2o|2a|1\s*ano|2\s*ano|1\s*serie|2\s*serie|primeiro|segundo|ensino\s*medio|em)\b/.test(q) && !isEM3;
+
+      // 1. Perguntas de Valores / Preço / Material / Desconto / Bolsa
+      if (/\b(valor|valores|preco|precos|custa|custo|mensalidade|parcela|material|apostila|livro|desconto|bolsa|investimento|quanto)\b/.test(q)) {
+        if (pct !== null && pct > 0 && pct <= 100) {
+          const factor = 1 - pct / 100;
+          if (isEM3) {
+            const c = p.em3Curso * factor;
+            return `📊 **Simulação Terceirão (${year}) com ${pct}% de desconto:**\n\n• **Curso:** 12x de **${formatBRL(c)}** (integral: ${formatBRL(p.em3Curso)})\n• **Material Didático:** 12x de **${formatBRL(p.em3Mat)}** (desconto aplica-se sobre o curso)\n• **Total Mensal:** 12x de **${formatBRL(c + p.em3Mat)}**\n\n💡 *Lembrete:* A partir de dezembro o 1º pagamento fica direto para Janeiro. Antes de dezembro há antecipação de 30% sobre a mensalidade integral (${formatBRL(p.em3Curso * 0.3)}), descontada em Janeiro.`;
+          }
+          if (isEM12) {
+            const c = p.em12Curso * factor;
+            return `📊 **Simulação 1ª e 2ª Série EM (${year}) com ${pct}% de desconto:**\n\n• **Curso:** 12x de **${formatBRL(c)}** (integral: ${formatBRL(p.em12Curso)})\n• **Material Didático:** 12x de **${formatBRL(p.em12Mat)}**\n• **Total Mensal:** 12x de **${formatBRL(c + p.em12Mat)}**\n\n💡 *Lembrete:* A partir de dezembro o 1º pagamento fica direto para Janeiro. Antes de dezembro há antecipação de 30% sobre a mensalidade integral (${formatBRL(p.em12Curso * 0.3)}), descontada em Janeiro.`;
+          }
+          const c = p.pvCurso * factor;
+          return `📊 **Simulação Pré-Vestibular (${year}) com ${pct}% de desconto:**\n\n• **Curso:** 12x de **${formatBRL(c)}** (integral: ${formatBRL(p.pvCurso)})\n• **Material Didático:** 12x de **${formatBRL(p.pvMat)}**\n• **Total Mensal:** 12x de **${formatBRL(c + p.pvMat)}**\n\n💡 *Lembrete:* A partir de dezembro o 1º pagamento fica direto para Janeiro. Antes de dezembro há antecipação de 30% sobre a mensalidade integral (${formatBRL(p.pvCurso * 0.3)}), descontada em Janeiro.`;
+        }
+
+        if (isPV && !isEM3 && !isEM12) {
+          if (/\b(material|apostila|livro)\b/.test(q) && !/\b(curso|mensalidade|tudo|completo)\b/.test(q)) {
+            return `📚 **Material Didático • Pré-Vestibular (${year}):**\n\n• **Valor:** **12x de ${formatBRL(p.pvMat)}**\n• *Complemento:* O valor do curso integral é **12x de ${formatBRL(p.pvCurso)}** (total de **12x de ${formatBRL(p.pvCurso + p.pvMat)}**).`;
+          }
+          return `💰 **Valores Pré-Vestibular Fleming Medicina (${year}):**\n\n• **Curso:** 12x de **${formatBRL(p.pvCurso)}**\n• **Material Didático:** 12x de **${formatBRL(p.pvMat)}**\n• **Total Mensal:** 12x de **${formatBRL(p.pvCurso + p.pvMat)}**\n\n📅 *Pagamento:* A partir de dezembro, 1ª parcela em Janeiro. Antes de dezembro, antecipação de 30% da mensalidade integral (${formatBRL(p.pvCurso * 0.3)}) descontada em Janeiro.`;
+        }
+
+        if (isEM3) {
+          if (/\b(material|apostila|livro)\b/.test(q) && !/\b(curso|mensalidade|tudo|completo)\b/.test(q)) {
+            return `📚 **Material Didático • 3ª Série / Terceirão (${year}):**\n\n• **Valor:** **12x de ${formatBRL(p.em3Mat)}** (mesmo material do Pré-Vestibular)\n• *Complemento:* O valor do curso é **12x de ${formatBRL(p.em3Curso)}** (total de **12x de ${formatBRL(p.em3Curso + p.em3Mat)}**).`;
+          }
+          return `💰 **Valores 3ª Série Ensino Médio — Terceirão (${year}):**\n\n• **Curso:** 12x de **${formatBRL(p.em3Curso)}**\n• **Material Didático:** 12x de **${formatBRL(p.em3Mat)}**\n• **Total Mensal:** 12x de **${formatBRL(p.em3Curso + p.em3Mat)}**\n\n✨ Utiliza o mesmo material e cronograma do Pré-Vestibular com valor de Ensino Médio.`;
+        }
+
+        if (isEM12) {
+          if (/\b(material|apostila|livro)\b/.test(q) && !/\b(curso|mensalidade|tudo|completo)\b/.test(q)) {
+            return `📚 **Material Didático • 1ª e 2ª Série EM (${year}):**\n\n• **Valor:** **12x de ${formatBRL(p.em12Mat)}**\n• *Complemento:* O valor do curso é **12x de ${formatBRL(p.em12Curso)}** (total de **12x de ${formatBRL(p.em12Curso + p.em12Mat)}**).`;
+          }
+          return `💰 **Valores 1ª e 2ª Série Ensino Médio (${year}):**\n\n• **Curso:** 12x de **${formatBRL(p.em12Curso)}**\n• **Material Didático:** 12x de **${formatBRL(p.em12Mat)}**\n• **Total Mensal:** 12x de **${formatBRL(p.em12Curso + p.em12Mat)}**`;
+        }
+
+        return `💰 **Tabela Completa de Valores (${year} — 12 parcelas):**\n\n• **Pré-Vestibular:** Curso 12x **${formatBRL(p.pvCurso)}** + Material 12x **${formatBRL(p.pvMat)}**\n• **Terceirão (3ª Série):** Curso 12x **${formatBRL(p.em3Curso)}** + Material 12x **${formatBRL(p.em3Mat)}**\n• **1ª e 2ª Série EM:** Curso 12x **${formatBRL(p.em12Curso)}** + Material 12x **${formatBRL(p.em12Mat)}**\n\n💡 *Dica:* Se quiser simular com bolsa, pergunte por exemplo: *"Quanto fica o Terceirão com 20% de desconto?"*`;
+      }
+
+      // 2. Educação Física / AABB / Dispensa
+      if (/\b(educacao\s*fisica|ed\s*fisica|aabb|coqueiros|dispensa|atleta|federado)\b/.test(q)) {
+        return `🏃 **Educação Física & Dispensa (1ª e 2ª Série EM):**\n\n• **Frequência e Local:** 2 aulas no período da tarde a cada **15 dias** na **AABB de Coqueiros**.\n• **Como conseguir dispensa:** Caso o aluno seja **atleta federado** ou pratique alguma atividade física regularmente com **acompanhamento de um profissional habilitado**, pode solicitar dispensa na Secretaria (${siteConfig.secretaryPhone}).`;
+      }
+
+      // 3. Eletivas / Itinerário Formativo
+      if (/\b(eletiva|eletivas|itinerario|novo\s*ensino\s*medio|semestre)\b/.test(q)) {
+        return `🧭 **Disciplina Eletiva (1ª e 2ª Série EM):**\n\n• Além da Educação Física, o aluno cursa **1 disciplina eletiva por semestre** dentro do Itinerário Formativo do Novo Ensino Médio.\n• A cada semestre são abertas **3 ou 4 opções de áreas do conhecimento diferentes** para o próprio estudante escolher.`;
+      }
+
+      // 4. Horários / Turnos / Contraturno / Monitorias
+      if (/\b(horario|horarios|turno|turnos|contraturno|tarde|manha|entrada|saida|monitoria|reforco)\b/.test(q)) {
+        return `⏰ **Horários & Contraturno por Segmento:**\n\n• **1ª e 2ª Série EM:** 7h30 às 12h20 (Seg a Sex) + Ed. Física quinzenal à tarde na AABB Coqueiros + 1 eletiva/semestre.\n• **3ª Série (Terceirão):** 7h30 às 13h05 (Seg a Sex), **sem aulas obrigatórias** no contraturno.\n• **Pré-Vestibular:** 36 turnos — manhã das 7h30 às 12h20 (6 turnos) + tardes de Ter, Qua e Qui (2 turnos de reforço).\n• **Monitorias no contraturno:** Matemática, Química, Física e Redação com dias e horários definidos para cada turma.`;
+      }
+
+      // 5. Documentos de Matrícula
+      if (/\b(documento|documentos|matricula|transferencia|historico|adimplencia|atestado|rg|cpf|comprovante)\b/.test(q)) {
+        return `📄 **Documentos Necessários para Matrícula:**\n\n**1. Envio imediato (para efetivar):**\n• Foto do documento do **ALUNO** e do **RESPONSÁVEL**\n• Comprovante de residência\n• E-mail e celular do aluno e do responsável\n• Atestado de Matrícula da escola atual\n\n**2. Podem ser enviados depois:**\n• Declaração de Transferência\n• Histórico Escolar\n• Carta de Adimplência`;
+      }
+
+      // 6. Regra de Pagamento Dezembro / Antecipação 30%
+      if (/\b(dezembro|janeiro|antecipacao|30%|entrada|sinal|reserva)\b/.test(q)) {
+        return `📅 **Regra de Pagamento (${year}):**\n\n• **A partir de Dezembro:** O 1º pagamento fica direto para **Janeiro** (12 parcelas).\n• **Antes de Dezembro:** É cobrada uma **antecipação de 30% da mensalidade integral do curso**, e esse valor é descontado na parcela de Janeiro (mesmo que haja descontos aplicados na negociação).`;
+      }
+
+      // 7. Concurso de Bolsas
+      if (/\b(concurso|prova\s*de\s*bolsa|classificacao|resultado)\b/.test(q)) {
+        return `🏆 **Regras do Concurso de Bolsas (${year}):**\n\n• **Ensino Médio:** A porcentagem de bolsa é definida pela **CLASSIFICAÇÃO** do aluno no ranking.\n• **Pré-Vestibular:** A porcentagem de bolsa é definida pelo **RESULTADO / DESEMPENHO** do aluno na prova.\n• *Resgate PV pós-resultado:* Para quem não ficou entre os primeiros colocados no PV, há condição especial de 15% (Curso 12x ${formatBRL(p.bolsaPvCurso)} + Material 12x ${formatBRL(p.bolsaPvMat)}).`;
+      }
+
+      // 8. Sábado Smart / MAT+ / EMAP / Metodologia / Flip-book
+      if (/\b(emap|tri|sabado|smart|mat\+|simulado|redacao|metodologia|flip|book|link)\b/.test(q)) {
+        return `🚀 **Diferenciais Pedagógicos & Links Oficiais:**\n\n• **Sábado Smart:** Simulados semanais dos conteúdos das últimas 2 semanas corrigidos aos sábados (temáticos perto dos vestibulares).\n• **MAT+:** Aulas voltadas à matemática aplicada ao ENEM.\n• **EMAP:** Método patenteado de análise de dados do ENEM, foco em **TRI+** e coerência pedagógica.\n• **Flip-Book Oficial:** ${siteConfig.flipbookUrl}\n• **Copiloto CRM (uso diário):** ${siteConfig.copilotUrl}`;
+      }
+
+      // 9. Endereço / Visita / Secretaria
+      if (/\b(endereco|onde|local|rua|jeronimo|visita|tour|secretaria|telefone|whatsapp|contato)\b/.test(q)) {
+        return `📍 **Unidade & Contatos Oficiais:**\n\n• **Endereço:** ${siteConfig.address}\n• **Secretaria (Pós-matrícula/Documentos):** ${siteConfig.secretaryPhone}\n• **Roteiro de Visita (5 momentos):** 1) Acolhimento → 2) Diagnóstico → 3) Tour guiado (salas, estudo individual, redação) → 4) Livros físicos e metodologia na mão → 5) Proposta e fechamento.`;
+      }
+
+      // Resposta orientativa caso a pergunta seja muito genérica
+      return `Olá, ${consultant}! Não encontrei um tópico específico para *"${rawQuestion}"*, mas posso te responder na hora sobre:\n\n• **Valores e simulações com % de desconto** (ex.: *"Valor material pré-vestibular"* ou *"Terceirão com 15% de desconto"*)\n• **Horários, AABB Coqueiros, Dispensa e Eletivas**\n• **Documentos de matrícula e regra de 30% pré-dezembro**\n• **Concurso de bolsas, Sábado Smart, MAT+ e EMAP**\n• **Endereço, Secretaria e links oficiais**`;
+    }
+
+    async function submitAiQuestion(e) {
+      if (e) e.preventDefault();
+      const input = document.getElementById('ai-question-input');
+      const sendBtn = document.getElementById('ai-send-btn');
+      const box = document.getElementById('ai-chat-messages');
+      const question = input.value.trim();
+      if (!question) return;
+
+      input.value = '';
+      input.disabled = true;
+      sendBtn.disabled = true;
+
+      box.insertAdjacentHTML('beforeend', `
+        <div class="flex justify-end">
+          <div class="bg-[#1F5E33] text-white rounded-xl rounded-tr-sm px-3 py-2 max-w-[85%] leading-relaxed shadow-sm">
+            ${escapeHtml(question)}
+          </div>
+        </div>
+      `);
+
+      const loadingId = `ai-loading-${Date.now()}`;
+      box.insertAdjacentHTML('beforeend', `
+        <div id="${loadingId}" class="flex justify-start">
+          <div class="bg-white border border-slate-200 text-slate-500 rounded-xl rounded-tl-sm px-3 py-2 flex items-center gap-2 shadow-sm">
+            <span class="w-2 h-2 rounded-full bg-[#1F5E33] animate-bounce"></span>
+            <span>Consultando regras e valores...</span>
+          </div>
+        </div>
+      `);
+      box.scrollTop = box.scrollHeight;
+
+      try {
+        const answer = await callGeminiWithBackoff(question);
+        aiChatHistory.push({ role: 'user', parts: [{ text: question }] });
+        aiChatHistory.push({ role: 'model', parts: [{ text: answer }] });
+
+        const loadingEl = document.getElementById(loadingId);
+        if (loadingEl) loadingEl.remove();
+
+        const formattedHtml = escapeHtml(answer)
+          .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+          .replace(/\*(.*?)\*/g, '<strong>$1</strong>')
+          .replace(/\n/g, '<br/>');
+
+        box.insertAdjacentHTML('beforeend', `
+          <div class="flex justify-start">
+            <div class="bg-white border border-slate-200 text-slate-800 rounded-xl rounded-tl-sm p-3 max-w-[92%] space-y-2 shadow-sm">
+              <div class="leading-relaxed">${formattedHtml}</div>
+              <div class="pt-1 border-t border-slate-100 flex justify-end">
+                <button onclick="copyAiReply('${encodeURIComponent(answer)}', this)" class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-emerald-50 hover:bg-emerald-100 text-[#1F5E33] text-[10px] font-bold transition">
+                  <i data-lucide="copy" class="w-3 h-3"></i>
+                  <span>Copiar Resposta</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        `);
+        lucide.createIcons();
+      } catch (err) {
+        const loadingEl = document.getElementById(loadingId);
+        if (loadingEl) {
+          loadingEl.innerHTML = `
+            <div class="bg-rose-50 border border-rose-200 text-rose-800 rounded-xl px-3 py-2">
+              Não consegui conectar à IA neste momento. Use a <strong>Busca Global (Ctrl+K)</strong> no topo para consultar instantaneamente!
+            </div>
+          `;
+        }
+      } finally {
+        input.disabled = false;
+        sendBtn.disabled = false;
+        input.focus();
+        box.scrollTop = box.scrollHeight;
+      }
+    }
+
+    function copyAiReply(encodedText, btnEl) {
+      copyTextToClipboard(decodeURIComponent(encodedText), 'Texto copiado!', btnEl);
+    }
+
+    // =========================================================================
+    // INICIALIZAÇÃO
+    // =========================================================================
+    function renderAllSections() {
+      document.getElementById('container-pre-vestibular').innerHTML = playbookData.preVestibular.map(s => renderStepCard(s)).join('');
+      document.getElementById('container-ensino-medio').innerHTML = playbookData.ensinoMedio.map(s => renderStepCard(s)).join('');
+      document.getElementById('container-concurso').innerHTML = playbookData.concurso.map(s => renderStepCard(s)).join('');
+      document.getElementById('container-objections').innerHTML = playbookData.objections.map(o => renderObjectionCard(o)).join('');
+      renderChecklist();
+      lucide.createIcons();
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        document.getElementById('global-search-input').focus();
+      } else if (e.key === 'Escape') {
+        closeConfigModal();
+        closeMediaPreview();
+      }
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('consultant-name').value = state.consultantName;
+      syncConfigToUI();
+      renderAllSections();
+      updateSimulator();
+    });
+  </script>
+</body>
+</html>
