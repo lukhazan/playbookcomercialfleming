@@ -269,10 +269,10 @@
           </div>
           <div class="space-y-1">
             <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-800">Regra Financeira • Ciclo <span class="dynamic-year-text">2027</span></span>
-            <h2 class="font-display font-bold text-sm text-slate-900">Pagamento (Antes vs. A partir de Dez)</h2>
+            <h2 class="font-display font-bold text-sm text-slate-900">Início dos Pagamentos</h2>
             <ul class="text-xs text-slate-700 space-y-0.5 leading-relaxed">
-              <li>• <strong>A partir de Dezembro:</strong> 1º pagamento direto em <strong>Janeiro</strong> (12x).</li>
-              <li>• <strong>Antes de Dezembro:</strong> Antecipação de <strong>30% da mensalidade integral</strong>, descontada em Janeiro (mesmo com desconto).</li>
+              <li>• <strong>Pré-Vestibular:</strong> 1º pagamento sempre direto em <strong>Janeiro</strong> (12x).</li>
+              <li>• <strong>Ensino Médio:</strong> A partir de Dezembro, 1º pgto em <strong>Janeiro</strong> (antes de Dez: antecipação de 30% integral, descontada em Jan).</li>
             </ul>
           </div>
         </div>
@@ -833,6 +833,18 @@
         </div>
         <div id="container-objections" class="grid grid-cols-1 lg:grid-cols-2 gap-3.5"></div>
       </div>
+
+      <!-- Follow-ups Estratégicos para Contatos em Aberto -->
+      <div class="space-y-2.5 pt-2 border-t border-slate-200">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#7C3AED]">Resgate de Contatos em Aberto</span>
+            <h3 class="font-display font-bold text-sm sm:text-base text-slate-900">Follow-ups Estratégicos por Situação</h3>
+          </div>
+          <span class="text-[11px] text-slate-500">Selecione o cenário em que o lead parou e copie a abordagem</span>
+        </div>
+        <div id="container-followups" class="grid grid-cols-1 lg:grid-cols-2 gap-3.5"></div>
+      </div>
     </section>
 
   </main>
@@ -1201,7 +1213,7 @@
           title: 'Apresentação de Investimento [ANO]',
           objective: 'Apresentar valores com clareza após contextualizar os diferenciais.',
           nextStep: 'Verificar dúvidas financeiras e conduzir para matrícula ou visita.',
-          optimized: `Seguem as condições de investimento para o **Pré-Vestibular Fleming Medicina [ANO]**:\n\n• **Curso:** 12x de [PV_CURSO]\n• **Material Didático:** 12x de [PV_MAT]\n• **Início das parcelas:** Janeiro (matrículas a partir de dezembro) | *Antes de dezembro: antecipação de 30% da mensalidade integral, descontada na parcela de Janeiro.*\n\nFicou alguma dúvida sobre o investimento ou podemos avançar com a reserva da sua vaga?`,
+          optimized: `Seguem as condições de investimento para o **Pré-Vestibular Fleming Medicina [ANO]**:\n\n• **Curso:** 12x de [PV_CURSO]\n• **Material Didático:** 12x de [PV_MAT]\n• **Início das parcelas:** Janeiro/[ANO]\n\nFicou alguma dúvida sobre o investimento ou podemos avançar com a reserva da sua vaga?`,
           original: `Valores Pré-Vestibular [ANO]:\n• Curso: 12x de [PV_CURSO].\n• Material: 12x de [PV_MAT].\n• Início do pagamento: janeiro.`
         },
         {
@@ -1217,58 +1229,76 @@
           id: 'pv-8',
           badge: 'ETAPA 8 • PÓS-MATRÍCULA',
           title: 'Confirmação de Matrícula & Orientações',
-          objective: 'Orientar sobre assinatura eletrônica, boletos e canal da Secretaria.',
+          objective: 'Confirmar a conclusão da matrícula e orientar sobre os procedimentos seguintes.',
           nextStep: 'Confirmar recebimento do contrato no e-mail do responsável.',
-          optimized: `Olá, [ALUNO]! Tudo bem?\nPassando para confirmar que sua matrícula no Fleming [ANO] foi concluída com sucesso! 🎉\n\n📌 **Informações importantes:**\n• **Contrato:** Enviado para o e-mail do responsável — pedimos a assinatura eletrônica o quanto antes para ativar a matrícula.\n• **Secretaria Oficial:** A partir de agora, solicitações de documentos e agendamentos são pelo WhatsApp/Fone **[SECRETARIA]**.\n• **Boletos Mensais:** Enviados mensalmente por e-mail e disponíveis no portal.\n\nSeja muito bem-vindo(a) ao time Fleming!`,
-          original: `Estamos passando para confirmar que a matrícula foi concluída com sucesso. Seguem algumas informações importantes:\nCONTRATO DE MATRÍCULA: O contrato foi enviado para o e-mail do responsável. Pedimos que realize a assinatura eletrônica o quanto antes, pois ela é essencial para ativar a matrícula e deixar o(a) aluno(a) apto(a) a iniciar as atividades.\nCONTATO DA SECRETARIA: A partir de agora, a Secretaria será o canal oficial para solicitações de documentos, dúvidas e agendamentos de reuniões. Telefone/WhatsApp: [SECRETARIA]\nBOLETOS MENSAIS: Os boletos serão enviados mensalmente para o e-mail do responsável. Caso prefira, também poderão ser acessados pelo portal.\nQualquer outra dúvida, estamos à disposição!`
+          optimized: `Olá, [ALUNO]! Tudo bem? 👋\nEstamos passando para confirmar que a matrícula no Fleming [ANO] foi concluída com sucesso! 🎉\n\nSeguem algumas informações importantes:\n\n✍️ *CONTRATO DE MATRÍCULA*\nEnviado para o e-mail do responsável. Pedimos que realize a assinatura eletrônica o quanto antes para ativar a matrícula.\n\n📞 *CONTATO DA SECRETARIA*\nCanal oficial para documentos, dúvidas e agendamentos:\nTelefone/WhatsApp: *[SECRETARIA]*\n\n💳 *BOLETOS MENSAIS*\nEnviados mensalmente para o e-mail do responsável e disponíveis no portal.\n\nQualquer outra dúvida, estamos à disposição! 💚`,
+          original: `Olá, tudo bem?\nEstamos passando para confirmar que a matrícula foi concluída com sucesso. Seguem algumas informações importantes:\n\nCONTRATO DE MATRÍCULA\nO contrato foi enviado para o e-mail do responsável. Pedimos que realize a assinatura eletrônica o quanto antes, pois ela é essencial para ativar a matrícula e deixar o(a) aluno(a) apto(a) a iniciar as atividades.\n\nCONTATO DA SECRETARIA\nA partir de agora, a Secretaria será o canal oficial para solicitações de documentos, dúvidas e agendamentos de reuniões.\nTelefone/WhatsApp: [SECRETARIA]\n\nBOLETOS MENSAIS\nOs boletos serão enviados mensalmente para o e-mail do responsável. Caso prefira, também poderão ser acessados pelo portal.\n\nQualquer outra dúvida, estamos à disposição!`
         }
       ],
       ensinoMedio: [
         {
           id: 'em-1',
-          badge: 'ETAPA 1 • PROPOSTA PEDAGÓGICA EM',
-          title: 'Abertura & Visão 1ª, 2ª e 3ª Série',
+          badge: 'ETAPA 1 • PRIMEIRO CONTATO',
+          title: 'Recebimento do Lead & Abertura EM',
           attachmentHint: 'Anexar Arte 3 (Formação Completa)',
-          objective: 'Explicar a preparação contínua desde o 1º ano até a revisão intensiva do 3º ano.',
-          nextStep: 'Identificar qual série o aluno vai cursar e enviar diferenciais.',
-          optimized: `Olá, [ALUNO]! Tudo bem?\nAqui é [NOME], do atendimento do **Colégio Fleming Florianópolis**.\n\nNossa proposta no Ensino Médio une acolhimento humano e preparação estratégica para o ENEM e principais vestibulares:\n• **1ª e 2ª Série:** Construção de base sólida percorrendo todo o conteúdo programático com simulados desde o 1º ano.\n• **3ª Série (Terceirão):** Revisão intensiva, resolução de questões, simulados estratégicos e acompanhamento individualizado.\n\nPara qual série você busca informações para [ANO]?`,
-          original: `A proposta pedagógica do Colégio Fleming é focada na preparação contínua e estratégica para o ENEM e os principais vestibulares do país.\nNos dois primeiros anos do Ensino Médio, os alunos percorrem de forma completa e aprofundada todo o conteúdo programático, garantindo uma base sólida de conhecimento.\nJá no terceiro ano, o foco se volta à revisão intensiva dos temas estudados, com ênfase na resolução de questões, simulados e estratégias específicas para a reta final do Ensino Médio e o desempenho nas provas externas.`
+          objective: 'Iniciar o atendimento com acolhimento e identificar para qual série é o interesse.',
+          nextStep: 'Identificar se o aluno vai cursar a 1ª, 2ª ou 3ª série (Terceirão).',
+          optimized: `Olá, [ALUNO]! Tudo bem?\nMe chamo [NOME] e faço parte do time de atendimento do **Colégio Fleming Florianópolis**!\n\nRecebi seu interesse em conhecer nosso Ensino Médio [ANO]. Para eu te passar as informações certinhas, o interesse é para a **1ª, 2ª ou 3ª série (Terceirão)**?`,
+          original: `Olá! Tudo bem?\nMe chamo [NOME] e sou do atendimento do Colégio Fleming Florianópolis.\nRecebi seu cadastro sobre o Ensino Médio [ANO]. Qual série o(a) aluno(a) vai cursar?`
         },
         {
           id: 'em-2',
-          badge: 'ETAPA 2 • MATERIAL & HORÁRIOS',
-          title: 'Material Próprio, Grade e Monitorias',
-          attachmentHint: 'Anexar Artes 1 e 2 (Entregas Fleming)',
-          objective: 'Apresentar autoria do material didático e rotina de horários por série.',
-          nextStep: 'Convidar para conhecer os livros e a unidade presencialmente.',
-          optimized: `Nosso material didático é **próprio e exclusivo**, escrito pelos próprios professores autores do Fleming, com questões catalogadas por nível de dificuldade (ENEM e vestibulares).\n\n⏰ **Rotina de Horários:**\n• **1ª e 2ª Série:** 7h30 às 12h20 (Seg a Sex) + 2 aulas de Ed. Física a cada 15 dias à tarde na AABB Coqueiros (com dispensa p/ atleta federado ou acompanhado) + 1 disciplina eletiva por semestre.\n• **3ª Série (Terceirão):** 7h30 às 13h05 (Seg a Sex), sem aulas obrigatórias à tarde.\n• **Monitorias no contraturno:** Reforços semanais de Matemática, Química, Física e Redação com horários definidos.\n\n📖 Conheça nossa metodologia no Flip-Book: [FLIPBOOK]`,
-          original: `Material didático próprio e exclusivo. Os livros são escritos pelos nossos professores autores, que trazem da sala de aula toda a experiência para a produção do material didático utilizado por todos os alunos do Ensino Médio. Com apoio do mapeamento de vestibulares, nossos guias e cadernos de provas contam com questões catalogadas por níveis de dificuldade, abrangendo o ENEM e as principais universidades do País.`
+          badge: 'ETAPA 2 • DIAGNÓSTICO',
+          title: 'Levantamento de Perfil & Rotina',
+          objective: 'Entender a escola atual, objetivos e rotina antes de apresentar estrutura e valores.',
+          nextStep: 'Registrar respostas e apresentar a proposta pedagógica da série.',
+          optimized: `Perfeito, [ALUNO]! Para eu te apresentar a proposta ideal:\n1. Em qual escola o(a) aluno(a) estuda atualmente?\n2. Já tem algum curso ou universidade (ENEM, UFSC, UDESC) como objetivo principal?\n3. Tem alguma dúvida específica sobre rotina, horários ou material didático?\n\nFico no aguardo para seguirmos!`,
+          original: `Para entendermos melhor a necessidade da família:\n1. Em qual escola estuda hoje?\n2. Já possui algum curso ou vestibular de interesse?\n3. Gostaria de saber algo específico sobre horários ou metodologia?`
         },
         {
           id: 'em-3',
-          badge: 'ETAPA 3 • ELETIVAS (1ª E 2ª SÉRIE)',
-          title: 'Explicação: Disciplina Eletiva do Novo Ensino Médio',
-          objective: 'Esclarecer dúvidas de pais/alunos sobre como funciona o itinerário formativo.',
-          nextStep: 'Retomar interesse na visita ou apresentação de valores.',
-          optimized: `Sobre o Novo Ensino Médio na **1ª e 2ª série**: além da Educação Física, o aluno cursa **1 disciplina eletiva por semestre** dentro do Itinerário Formativo.\n\nFunciona assim: a cada semestre abrimos **3 ou 4 opções de eletivas de áreas do conhecimento diferentes**, e o próprio estudante escolhe aquela que mais conversa com seus interesses e projetos de carreira!`,
-          original: `Além da educação física, os alunos da 1ª e 2ª série têm a disciplina eletiva do itinerário formativo do novo ensino médio. O aluno escolhe uma das opções de disciplina (geralmente 3 ou 4 opções de áreas do conhecimento diferentes) onde faz 1 disciplina por semestre.`
+          badge: 'ETAPA 3 • PROPOSTA & MATERIAL DIDÁTICO',
+          title: 'Diferenciais, Grade & Coleção de Livros',
+          attachmentHint: 'Anexar Artes 1 e 2 (Entregas Fleming)',
+          objective: 'Apresentar os horários e o material didático exclusivo escrito pelos autores Fleming.',
+          nextStep: 'Convidar a família para conhecer os livros e a unidade presencialmente.',
+          optimized: `No **Colégio Fleming Florianópolis**, o material didático é **próprio e exclusivo**, escrito pelos nossos professores autores com questões catalogadas por nível de dificuldade:\n\n📘 **1ª e 2ª Série (Manhã: 7h30 às 12h20):**\n• **Material:** 4 livros no 1º sem. (Livro 1) + 4 livros no 2º sem. (Livro 2) divididos em CH, LC, CN e MT + Volume único de Língua Inglesa e Projeto de Vida (exercícios resolvidos, de fixação e banco de itens).\n• **Contraturno:** 2 aulas de Ed. Física a cada 15 dias na AABB Coqueiros (dispensa p/ atleta federado ou acompanhado) + 1 disciplina eletiva por semestre (entre 3 a 4 opções) + monitorias de Mat, Quím, Fís e Redação.\n\n🎓 **3ª Série / Terceirão (Manhã: 7h30 às 13h05):**\n• **Material:** Livros 1 a 4 (CH+LC, CN+MT e Guia de Estudo Orientado) + Volumes únicos de Inglês, Filosofia, Redação, Sociologia, MAT+, Projeto de Vida, Geniol + Cadernos de Prova, SPPs e Simulados.\n• **Tarde:** Sem aulas obrigatórias no contraturno (monitorias semanais disponíveis).`,
+          original: `Materiais didáticos próprios Fleming:\n• 1ª e 2ª séries: 1º semestre (4 livros divididos em CH, LC, CN e MT - Livro 1); 2º semestre (4 livros - Livro 2); Volume único de Língua Inglesa e Projeto de Vida. Livros com exercícios resolvidos, de fixação e banco de itens. Horário: 7h30 às 12h20 + Ed. Física quinzenal na AABB Coqueiros + 1 eletiva/semestre.\n• 3ª série: Livros 1, 2, 3 e 4 (CH + LC, CN + MT e Guia de Estudo Orientado) + Volume único (Inglês, Filosofia, Redação, Sociologia, MAT+, Projeto de Vida e Geniol) + Cadernos de prova, SPPs e Simulados. Horário: 7h30 às 13h05, sem aulas obrigatórias à tarde.`
         },
         {
           id: 'em-4',
-          badge: 'ETAPA 4 • CONDIÇÕES COMERCIAIS EM',
-          title: 'Tabela de Valores (1ª/2ª Série e Terceirão)',
-          objective: 'Apresentar valores claros conforme a série desejada.',
-          nextStep: 'Convidar para visita presencial ou envio de documentos de matrícula.',
-          optimized: `Seguem os valores do **Colégio Fleming Florianópolis [ANO]**:\n\n📘 **1ª e 2ª Série Ensino Médio:**\n• Curso: 12x de [EM12_CURSO] | Material: 12x de [EM12_MAT]\n\n🎓 **3ª Série Ensino Médio (Terceirão):**\n• Curso: 12x de [EM3_CURSO] | Material: 12x de [EM3_MAT]\n\n💳 **Pagamento:** A partir de dezembro, a 1ª parcela fica direto para Janeiro. (Antes de dezembro: antecipação de 30% sobre a mensalidade integral, descontada em Janeiro).\n\nQue tal agendarmos uma visita na unidade ([ENDERECO]) para vocês conhecerem o material didático?`,
-          original: `Valores Ensino Médio [ANO]:\n1ª e 2ª série: Curso 12x [EM12_CURSO] | Material 12x [EM12_MAT].\nTerceirão: Curso 12x [EM3_CURSO] | Material 12x [EM3_MAT].`
+          badge: 'ETAPA 4 • CONVITE VISITA PRESENCIAL',
+          title: 'Agendamento de Tour na Unidade',
+          objective: 'Trazer a família para conhecer os livros físicos e a estrutura antes de fechar.',
+          nextStep: 'Confirmar dia e horário da visita na Rua Jerônimo Coelho, 364.',
+          optimized: `Gostaria de convidar você e sua família para uma visita presencial aqui no **Colégio Fleming Floripa** ([ENDERECO]).\n\nÉ um encontro sem compromisso onde vocês conhecem nossas salas, folheiam os livros didáticos de perto e conversam sobre a rotina do Ensino Médio [ANO].\n\nQual dia e horário ficam melhores para recebermos vocês esta semana?`,
+          original: `Gostaríamos de convidar sua família para uma visita presencial ao Colégio Fleming Floripa ([ENDERECO]). Nossa visita é sem compromisso e será um prazer apresentar nossa estrutura e material didático.`
         },
         {
           id: 'em-5',
+          badge: 'ETAPA 5 • CONDIÇÕES COMERCIAIS EM',
+          title: 'Tabela de Investimento [ANO]',
+          objective: 'Apresentar valores claros conforme a série desejada.',
+          nextStep: 'Esclarecer dúvidas e conduzir para reserva de vaga / matrícula.',
+          optimized: `Seguem os valores do **Colégio Fleming Florianópolis [ANO]**:\n\n📘 **1ª e 2ª Série Ensino Médio:**\n• Curso: 12x de [EM12_CURSO] | Material: 12x de [EM12_MAT]\n\n🎓 **3ª Série Ensino Médio (Terceirão):**\n• Curso: 12x de [EM3_CURSO] | Material: 12x de [EM3_MAT]\n\n💳 **Pagamento:** A partir de dezembro, a 1ª parcela fica direto para Janeiro. (Antes de dezembro: antecipação de 30% sobre a mensalidade integral, descontada em Janeiro).\n\nFicou alguma dúvida ou podemos avançar com a reserva da vaga?`,
+          original: `Valores Ensino Médio [ANO]:\n1ª e 2ª série: Curso 12x [EM12_CURSO] | Material 12x [EM12_MAT].\nTerceirão: Curso 12x [EM3_CURSO] | Material 12x [EM3_MAT].`
+        },
+        {
+          id: 'em-6',
+          badge: 'ETAPA 6 • PÓS-MATRÍCULA',
+          title: 'Confirmação de Matrícula & Orientações',
+          objective: 'Confirmar a conclusão da matrícula e orientar sobre os procedimentos seguintes.',
+          nextStep: 'Confirmar assinatura eletrônica do contrato pelo responsável.',
+          optimized: `Olá, [ALUNO]! Tudo bem? 👋\nEstamos passando para confirmar que a matrícula no Colégio Fleming [ANO] foi concluída com sucesso! 🎉\n\nSeguem algumas informações importantes:\n\n✍️ *CONTRATO DE MATRÍCULA*\nEnviado para o e-mail do responsável. Pedimos que realize a assinatura eletrônica o quanto antes para ativar a matrícula.\n\n📞 *CONTATO DA SECRETARIA*\nCanal oficial para documentos, dúvidas e agendamentos:\nTelefone/WhatsApp: *[SECRETARIA]*\n\n💳 *BOLETOS MENSAIS*\nEnviados mensalmente para o e-mail do responsável e disponíveis no portal.\n\nQualquer outra dúvida, estamos à disposição! 💚`,
+          original: `Olá, tudo bem?\nEstamos passando para confirmar que a matrícula foi concluída com sucesso. Seguem algumas informações importantes:\n\nCONTRATO DE MATRÍCULA\nO contrato foi enviado para o e-mail do responsável. Pedimos que realize a assinatura eletrônica o quanto antes, pois ela é essencial para ativar a matrícula e deixar o(a) aluno(a) apto(a) a iniciar as atividades.\n\nCONTATO DA SECRETARIA\nA partir de agora, a Secretaria será o canal oficial para solicitações de documentos, dúvidas e agendamentos de reuniões.\nTelefone/WhatsApp: [SECRETARIA]\n\nBOLETOS MENSAIS\nOs boletos serão enviados mensalmente para o e-mail do responsável. Caso prefira, também poderão ser acessados pelo portal.\n\nQualquer outra dúvida, estamos à disposição!`
+        },
+        {
+          id: 'em-7',
           badge: 'USO ESPECÍFICO • CONVERSÃO TERCEIRÃO',
           title: 'Lead Procurou Pré-Vestibular, mas Ainda Vai Cursar o 3º Ano',
           objective: 'Mostrar que o Terceirão entrega o mesmo material e cronograma do Pré-Vestibular com investimento menor.',
           nextStep: 'Agendar visita presencial para comparar a grade do 3º ano.',
-          optimized: `[ALUNO], como você ainda vai cursar a **3ª Série do Ensino Médio**, temos uma excelente notícia: no **Terceirão Fleming** você utiliza **exatamente o mesmo material didático e cronograma do nosso Pré-Vestibular**, mas com valor subsidiado de Ensino Médio!\n\n• **Terceirão [ANO]:** 12x de [EM3_CURSO] + Material 12x de [EM3_MAT] (economia de mais de R$ 930/mês frente ao cursinho).\n• Horário das 7h30 às 13h05, sem aulas obrigatórias à tarde e com monitorias direcionadas.\n\nAssim você conclui o Ensino Médio já com preparação completa de cursinho em um único lugar. Vamos agendar uma visita para você conhecer?`,
+          optimized: `[ALUNO], como você ainda vai cursar a **3ª Série do Ensino Médio**, temos uma excelente notícia: no **Terceirão Fleming** você utiliza **exatamente o mesmo material didático e cronograma do nosso Pré-Vestibular**, mas com valor subsidiado de Ensino Médio!\n\n• **Terceirão [ANO]:** 12x de [EM3_CURSO] + Material 12x de [EM3_MAT].\n• Horário das 7h30 às 13h05, sem aulas obrigatórias à tarde e com monitorias direcionadas.\n\nAssim você conclui o Ensino Médio já com preparação completa de cursinho em um único lugar. Vamos agendar uma visita para você conhecer?`,
           original: `Como você ainda vai fazer o 3º ano do Ensino Médio, no Terceirão Fleming você utiliza o mesmo material e cronograma do Pré-Vestibular (12x [PV_CURSO] + [PV_MAT]), porém com subsídio nos valores do Ensino Médio: 12x [EM3_CURSO] de curso e 12x [EM3_MAT] de material.`
         }
       ],
@@ -1316,6 +1346,62 @@
           tag: 'EDUCAÇÃO FÍSICA / DISPENSA',
           question: '“Como funciona a Educação Física na 1ª e 2ª série? Dá para dispensar?”',
           answer: `Na 1ª e 2ª série, a Educação Física acontece a cada **15 dias** no período da tarde (2 aulas) na **AABB de Coqueiros**.\n\nCaso o aluno seja **atleta federado** ou já pratique alguma atividade física regularmente com **acompanhamento de um profissional habilitado**, é possível solicitar a dispensa apresentando a comprovação na Secretaria!`
+        }
+      ],
+      followUps: [
+        {
+          id: 'fu-1',
+          badge: 'FOLLOW-UP 1 • SEM RESPOSTA NA ABERTURA',
+          title: 'Lead parou de responder após o 1º contato / Diagnóstico',
+          objective: 'Retomar a conversa de forma leve, sem parecer cobrança.',
+          nextStep: 'Se responder, avançar para envio do Flip-Book ou convite de visita.',
+          optimized: `Oi, [ALUNO]! Tudo bem por aí? 😊\nPassando rapidinho porque vi que nossa conversa ficou em aberto.\n\nPara eu não te mandar informações soltas, me diz só qual é o foco principal para [ANO] (**Ensino Médio**, **Terceirão** ou **Pré-Vestibular**) que eu já te envio o resumo certinho!`,
+          original: `Olá, [ALUNO]! Tudo bem? Passando para retomar nosso contato sobre o Colégio Fleming Florianópolis [ANO]. Você busca informações para Ensino Médio ou Pré-Vestibular? Fico à disposição para te ajudar!`
+        },
+        {
+          id: 'fu-2',
+          badge: 'FOLLOW-UP 2 • PÓS FLIP-BOOK / METODOLOGIA',
+          title: 'Lead recebeu o material/Flip-Book mas não deu retorno',
+          objective: 'Reativar o interesse puxando um gancho prático (horários ou visita).',
+          nextStep: 'Apresentar estrutura de horários ou convidar para conhecer a unidade.',
+          optimized: `Oi, [ALUNO]! Tudo certo?\nConseguiu dar uma olhada no material do Fleming que te enviei?\n\nMuitas famílias gostam de entender na prática como funciona a rotina de aulas, simulados e monitorias no contraturno. Você prefere que eu te mande um resumo dos horários aqui ou prefere dar um pulo na unidade ([ENDERECO]) para conversar com a gente?`,
+          original: `Olá, [ALUNO]! Conseguiu visualizar o Flip-Book com a proposta pedagógica do Fleming? Se tiver qualquer dúvida sobre metodologia, simulados ou horários, estou à disposição por aqui!`
+        },
+        {
+          id: 'fu-3',
+          badge: 'FOLLOW-UP 3 • PÓS-ORÇAMENTO / VALORES',
+          title: 'Lead recebeu os valores e ficou em silêncio',
+          objective: 'Quebrar a barreira do preço convidando para conhecer o diferencial presencialmente.',
+          nextStep: 'Agendar visita presencial ou esclarecer condição de pagamento.',
+          optimized: `Oi, [ALUNO]! Tudo bem?\nPassando para saber se você e sua família conseguiram conversar sobre a proposta do Fleming [ANO].\n\nAntes de tomarem qualquer decisão, quero reforçar o convite para conhecerem nossa estrutura e os livros didáticos de perto na **Rua Jerônimo Coelho, 364** — sem compromisso nenhum! Faz diferença sentir o ambiente na prática. Qual dia fica bom para vocês?`,
+          original: `Olá, [ALUNO]! Passando para acompanhar seu retorno sobre os valores do Fleming [ANO] que enviamos. Ficou alguma dúvida sobre o investimento ou formas de pagamento? Estamos à disposição para receber vocês na unidade.`
+        },
+        {
+          id: 'fu-4',
+          badge: 'FOLLOW-UP 4 • PÓS-VISITA PRESENCIAL',
+          title: 'Família visitou a unidade, mas ainda não fechou matrícula',
+          objective: 'Agradecer a visita, validar percepções e destravar o envio de documentos.',
+          nextStep: 'Solicitar foto dos documentos para garantir a vaga.',
+          optimized: `Olá, [ALUNO]! Foi um prazer receber vocês aqui no **Colégio Fleming**! 💚\n\nDepois de conhecerem nossa estrutura e metodologia de perto, ficou alguma dúvida que eu possa esclarecer para ajudá-los na decisão para [ANO]?\n\nSe já estiver tudo certo, você pode me enviar os documentos por aqui mesmo para adiantarmos a matrícula e garantirmos a vaga!`,
+          original: `Olá, [ALUNO]! Tudo bem? Passando para agradecer a visita ao Colégio Fleming Florianópolis e saber o que acharam da nossa estrutura. Caso queiram avançar com a matrícula para [ANO], fico à disposição para orientar sobre os documentos!`
+        },
+        {
+          id: 'fu-5',
+          badge: 'FOLLOW-UP 5 • CONCURSO DE BOLSAS EM ABERTO',
+          title: 'Participante do Concurso de Bolsas ainda não efetivou',
+          objective: 'Gerar senso de oportunidade para não perder a condição conquistada.',
+          nextStep: 'Confirmar interesse e iniciar matrícula.',
+          optimized: `Oi, [ALUNO]! Tudo bem?\nVi aqui no nosso controle que você participou do **Concurso de Bolsas [ANO]** do Fleming, mas ainda não finalizamos sua matrícula!\n\nVocê ainda pretende estudar com a gente em [ANO]? Me avisa por aqui para eu verificar sua condição e te ajudar com os próximos passos antes do encerramento das vagas!`,
+          original: `Olá, [ALUNO]! Passando para acompanhar seu interesse após o Concurso de Bolsas [ANO] do Colégio Fleming. Podemos ajudar com alguma dúvida sobre sua condição ou documentação de matrícula?`
+        },
+        {
+          id: 'fu-6',
+          badge: 'FOLLOW-UP 6 • ENCERRAMENTO EDUCADO (GATILHO)',
+          title: 'Último contato antes de encerrar atendimento em aberto',
+          objective: 'Ativar gatilho de perda de forma respeitosa (alta taxa de resposta).',
+          nextStep: 'Se não responder, registrar encerramento; se responder, retomar negociação.',
+          optimized: `Oi, [ALUNO]! Tudo bem?\nComo não tivemos retorno nos últimos dias, estou passando apenas para saber se vocês já definiram os estudos para [ANO] ou se ainda faz sentido mantermos o atendimento em aberto por aqui.\n\nSeja qual for a decisão, desejo muito sucesso! Se quiser retomar a conversa, é só me responder esta mensagem. 😊`,
+          original: `Olá, [ALUNO]! Como não tivemos retorno nos últimos dias, estou passando para verificar se ainda tem interesse em seguir com o atendimento para [ANO] no Colégio Fleming Florianópolis. Caso precise de algo, continuo à disposição!`
         }
       ],
       checklist: [
@@ -1433,7 +1519,7 @@
     }
 
     function copyStepScript(stepId, btnEl) {
-      const all = [...playbookData.preVestibular, ...playbookData.ensinoMedio, ...playbookData.concurso];
+      const all = [...playbookData.preVestibular, ...playbookData.ensinoMedio, ...playbookData.concurso, ...playbookData.followUps];
       const step = all.find(s => s.id === stepId);
       if (!step) return;
       const mode = state.scriptModes[stepId] || 'optimized';
@@ -1625,7 +1711,7 @@
         {
           keywords: 'dezembro janeiro antecipacao 30% parcela pagamento',
           title: `Regra de Pagamento (${siteConfig.year})`,
-          text: `• A partir de Dezembro: 1º pagamento fica direto para Janeiro.\n• Antes de Dezembro: Antecipação de 30% sobre a mensalidade integral do curso, descontada na parcela de Janeiro (mesmo se houver descontos negociados).`
+          text: `• Pré-Vestibular: Os pagamentos iniciam sempre em Janeiro (12 parcelas).\n• Ensino Médio: A partir de Dezembro, o 1º pagamento fica direto para Janeiro. Antes de Dezembro, há antecipação de 30% sobre a mensalidade integral do curso, descontada na parcela de Janeiro.`
         },
         {
           keywords: 'emap tri sabado smart mat+ simulado redacao monitoria',
@@ -1639,7 +1725,7 @@
         return tokens.every(t => hay.includes(t));
       });
 
-      const allSteps = [...playbookData.preVestibular, ...playbookData.ensinoMedio, ...playbookData.concurso];
+      const allSteps = [...playbookData.preVestibular, ...playbookData.ensinoMedio, ...playbookData.concurso, ...playbookData.followUps];
       const matchedSteps = allSteps.filter(s => {
         const hay = normalizeText(`${s.badge} ${s.title} ${s.objective} ${formatScript(s.optimized)} ${formatScript(s.original)}`);
         return tokens.every(t => hay.includes(t));
@@ -1758,12 +1844,11 @@
       }
 
       const lead = state.leadName.trim() || '[ALUNO]';
-      const discountLine = disc > 0 ? ` (com ${disc}% de bolsa sobre o curso integral de ${formatBRL(selected.curso)})` : '';
-      const paymentRuleText = timing === 'from_dec'
+      const paymentRuleText = (segment === 'pv' || timing === 'from_dec')
         ? `📅 *Condição de Pagamento:* 1ª parcela direto para *Janeiro/${siteConfig.year}* (12 parcelas).`
-        : `📅 *Condição Pré-Dezembro:* Antecipação de 30% sobre a mensalidade integral do curso (*${formatBRL(antecipacao30)}*) no ato da matrícula, valor integralmente descontado na parcela do curso em Janeiro (saldo do curso em Janeiro: *${formatBRL(saldoJaneiroCurso)}* + material).`;
+        : `📅 *Condição Pré-Dezembro (Ensino Médio):* Antecipação de 30% sobre a mensalidade integral do curso (*${formatBRL(antecipacao30)}*) no ato da matrícula, valor integralmente descontado na parcela do curso em Janeiro (saldo do curso em Janeiro: *${formatBRL(saldoJaneiroCurso)}* + material).`;
 
-      currentSimulatorText = `Olá, ${lead}! Segue a proposta personalizada para o *${selected.label} — Ciclo ${siteConfig.year}* no Colégio Fleming Florianópolis:\n\n• *Curso:* 12x de ${formatBRL(cursoComDesconto)}${discountLine}\n• *Material Didático:* 12x de ${formatBRL(selected.mat)}\n• *Investimento Mensal Total:* 12x de ${formatBRL(totalMensal)}\n\n${paymentRuleText}\n\nQualquer dúvida estou à disposição para garantirmos sua vaga!`;
+      currentSimulatorText = `Olá, ${lead}! Segue a proposta personalizada para o *${selected.label} — Ciclo ${siteConfig.year}* no Colégio Fleming Florianópolis:\n\n• *Curso:* 12x de ${formatBRL(cursoComDesconto)}\n• *Material Didático:* 12x de ${formatBRL(selected.mat)}\n• *Investimento Mensal Total:* 12x de ${formatBRL(totalMensal)}\n\n${paymentRuleText}\n\nQualquer dúvida estou à disposição para garantirmos sua vaga!`;
 
       const previewBox = document.getElementById('sim-whatsapp-preview');
       if (previewBox) {
@@ -2059,8 +2144,8 @@ NUNCA invente valores, horários ou regras que não estejam abaixo. Se algo não
 • Pré-Vestibular (Fleming Medicina): Curso 12x de ${formatBRL(p.pvCurso)} | Material 12x de ${formatBRL(p.pvMat)} (Total mensal: ${formatBRL(p.pvCurso + p.pvMat)})
 • Plano Especial Pós-Concurso PV (15%): Curso 12x de ${formatBRL(p.bolsaPvCurso)} | Material 12x de ${formatBRL(p.bolsaPvMat)}
 • Regra de Pagamento:
-  - Matrículas realizadas A PARTIR DE DEZEMBRO: o 1º pagamento fica direto para Janeiro.
-  - Matrículas realizadas ANTES DE DEZEMBRO: é cobrada uma antecipação de 30% sobre a mensalidade integral do curso, valor que é descontado na parcela de Janeiro (mesmo se houver descontos negociados).
+  - Pré-Vestibular: Os pagamentos iniciam sempre em Janeiro (12 parcelas), independentemente do mês da matrícula.
+  - Ensino Médio (1ª/2ª série e Terceirão): Matrículas A PARTIR DE DEZEMBRO têm o 1º pagamento direto para Janeiro. Matrículas ANTES DE DEZEMBRO têm antecipação de 30% sobre a mensalidade integral do curso, descontada em Janeiro.
 
 === HORÁRIOS, TURNOS & DIFERENCIAIS ===
 • 1ª e 2ª Série EM:
@@ -2158,7 +2243,7 @@ NUNCA invente valores, horários ou regras que não estejam abaixo. Se algo não
           if (/\b(material|apostila|livro)\b/.test(q) && !/\b(curso|mensalidade|tudo|completo)\b/.test(q)) {
             return `📚 **Material Didático • Pré-Vestibular (${year}):**\n\n• **Valor:** **12x de ${formatBRL(p.pvMat)}**\n• *Complemento:* O valor do curso integral é **12x de ${formatBRL(p.pvCurso)}** (total de **12x de ${formatBRL(p.pvCurso + p.pvMat)}**).`;
           }
-          return `💰 **Valores Pré-Vestibular Fleming Medicina (${year}):**\n\n• **Curso:** 12x de **${formatBRL(p.pvCurso)}**\n• **Material Didático:** 12x de **${formatBRL(p.pvMat)}**\n• **Total Mensal:** 12x de **${formatBRL(p.pvCurso + p.pvMat)}**\n\n📅 *Pagamento:* A partir de dezembro, 1ª parcela em Janeiro. Antes de dezembro, antecipação de 30% da mensalidade integral (${formatBRL(p.pvCurso * 0.3)}) descontada em Janeiro.`;
+          return `💰 **Valores Pré-Vestibular Fleming Medicina (${year}):**\n\n• **Curso:** 12x de **${formatBRL(p.pvCurso)}**\n• **Material Didático:** 12x de **${formatBRL(p.pvMat)}**\n• **Total Mensal:** 12x de **${formatBRL(p.pvCurso + p.pvMat)}**\n\n📅 *Pagamento:* Os pagamentos iniciam somente em **Janeiro/${year}** (12 parcelas).`;
         }
 
         if (isEM3) {
@@ -2200,7 +2285,7 @@ NUNCA invente valores, horários ou regras que não estejam abaixo. Se algo não
 
       // 6. Regra de Pagamento Dezembro / Antecipação 30%
       if (/\b(dezembro|janeiro|antecipacao|30%|entrada|sinal|reserva)\b/.test(q)) {
-        return `📅 **Regra de Pagamento (${year}):**\n\n• **A partir de Dezembro:** O 1º pagamento fica direto para **Janeiro** (12 parcelas).\n• **Antes de Dezembro:** É cobrada uma **antecipação de 30% da mensalidade integral do curso**, e esse valor é descontado na parcela de Janeiro (mesmo que haja descontos aplicados na negociação).`;
+        return `📅 **Regra de Pagamento (${year}):**\n\n• **Pré-Vestibular:** Os pagamentos iniciam sempre em **Janeiro/${year}** (12 parcelas).\n• **Ensino Médio:** A partir de Dezembro, o 1º pagamento fica direto para Janeiro. Antes de Dezembro, há antecipação de 30% da mensalidade integral do curso, descontada na parcela de Janeiro.`;
       }
 
       // 7. Concurso de Bolsas
@@ -2309,6 +2394,8 @@ NUNCA invente valores, horários ou regras que não estejam abaixo. Se algo não
       document.getElementById('container-ensino-medio').innerHTML = playbookData.ensinoMedio.map(s => renderStepCard(s)).join('');
       document.getElementById('container-concurso').innerHTML = playbookData.concurso.map(s => renderStepCard(s)).join('');
       document.getElementById('container-objections').innerHTML = playbookData.objections.map(o => renderObjectionCard(o)).join('');
+      const fuEl = document.getElementById('container-followups');
+      if (fuEl) fuEl.innerHTML = playbookData.followUps.map(s => renderStepCard(s)).join('');
       renderChecklist();
       lucide.createIcons();
     }
